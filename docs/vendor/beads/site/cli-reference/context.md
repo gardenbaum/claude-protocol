@@ -1,14 +1,11 @@
 ---
-id: context
-title: bd context
-slug: /cli-reference/context
-sidebar_position: 999
+title: "bd context"
+description: "Show effective backend identity and repository context"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc context`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd context
+Generated from `bd help --doc context`.
 
 Show the effective backend identity information including repository paths,
 backend configuration, and sync settings.

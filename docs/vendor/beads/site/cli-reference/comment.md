@@ -1,14 +1,11 @@
 ---
-id: comment
-title: bd comment
-slug: /cli-reference/comment
-sidebar_position: 999
+title: "bd comment"
+description: "Add a comment to an issue"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc comment`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd comment
+Generated from `bd help --doc comment`.
 
 Add a comment to an issue.
 
@@ -19,6 +16,9 @@ Examples:
   bd comment bd-123 Working on this now
   echo "comment from pipe" | bd comment bd-123 --stdin
   bd comment bd-123 --file notes.txt
+
+Note: "comment" (singular) only adds a comment — it has no "list" subcommand.
+To list comments on an issue, use the plural form: bd comments &lt;id&gt;
 
 ```
 bd comment <id> [text...] [flags]

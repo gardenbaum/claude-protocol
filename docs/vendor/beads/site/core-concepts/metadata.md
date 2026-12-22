@@ -1,17 +1,28 @@
 ---
-id: metadata
 title: Issue Metadata
-slug: /core-concepts/metadata
+description: Storing arbitrary JSON on issues as the extension point for integrations and execution hints
 ---
 
-# Issue Metadata
-
-The `metadata` field on issues accepts arbitrary JSON. Any valid JSON value is stored as-is.
+Pass a JSON object to `bd create --metadata`. Its fields can contain any valid JSON value.
 
 Metadata is the preferred extension point for data that is specific to an
 integration, orchestrator, team workflow, or experimental automation. Before
 adding first-class fields, commands, or schema changes, check the
-[Project Charter](https://github.com/gastownhall/beads/blob/main/docs/PROJECT_CHARTER.md#schema-boundary).
+[Project Charter](https://github.com/gastownhall/beads/blob/main/engdocs/PROJECT_CHARTER.md#schema-boundary).
+
+## Count issues by metadata
+
+In an empty project:
+
+```bash
+bd create "Fix login timeout" -t bug --metadata '{"team":"identity"}'
+bd count --metadata-field team=identity
+```
+
+```text
+✓ Created issue: beads-demo-rg1 — Fix login timeout
+1
+```
 
 ## Example: Agent Execution Metadata
 
@@ -39,14 +50,18 @@ These keys are advisory metadata, not core issue fields. When a workflow uses
 them, they take precedence over free-form notes for execution routing. Notes
 remain useful for rationale, ownership, and exact prompts.
 
+Model and effort values are portable hints, not runtime bindings. The
+`execution_reasoning_effort` values above are a canonical advisory scale:
+writers should store canonical values rather than runtime-local ones, and a
+consumer whose runtime uses a different scale should map the stored value to
+its nearest native level instead of dropping the hint. Likewise,
+`execution_suggested_model` is a capability-tier suggestion: a consumer on a
+different provider should substitute a model of the same tier rather than
+ignore the hint.
+
 Parent/orchestrator agents must consume these keys before spawning subagents.
 Model and reasoning effort are normally fixed at launch, so reading metadata
 after delegation is too late.
-
-Do not add a first-class helper such as `bd show <id> --execution` or
-`bd plan <id> --json` yet. Keep using the JSON/JQ snippet until upstream
-issue gh-3541 determines whether schedulers or runners need these fields as a
-stable CLI surface.
 
 ## Example: Tracker Round-Trip Metadata
 
@@ -81,5 +96,5 @@ Avoid these prefixes in user-defined keys to prevent conflicts with future Beads
 
 ## Related
 
-- [Project Charter](https://github.com/gastownhall/beads/blob/main/docs/PROJECT_CHARTER.md) - Product scope and schema boundary
+- [Project Charter](https://github.com/gastownhall/beads/blob/main/engdocs/PROJECT_CHARTER.md) - Product scope and schema boundary
 - [#1416](https://github.com/gastownhall/beads/issues/1416) - Optional schema enforcement (future)

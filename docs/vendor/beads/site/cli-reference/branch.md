@@ -1,14 +1,11 @@
 ---
-id: branch
-title: bd branch
-slug: /cli-reference/branch
-sidebar_position: 999
+title: "bd branch"
+description: "List or create branches"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc branch`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd branch
+Generated from `bd help --doc branch`.
 
 List all branches or create a new branch.
 

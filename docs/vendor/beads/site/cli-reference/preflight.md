@@ -1,14 +1,11 @@
 ---
-id: preflight
-title: bd preflight
-slug: /cli-reference/preflight
-sidebar_position: 999
+title: "bd preflight"
+description: "Show PR readiness checklist"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc preflight`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd preflight
+Generated from `bd help --doc preflight`.
 
 Display a checklist of common pre-PR checks for contributors.
 
@@ -35,7 +32,6 @@ bd preflight [flags]
 
 ```
       --check       Run checks automatically
-      --fix         Auto-fix issues where possible (not yet implemented)
-      --json        Output results as JSON
+      --fix         Auto-fix issues where possible (vendorHash)
       --skip-lint   Skip lint check explicitly
 ```

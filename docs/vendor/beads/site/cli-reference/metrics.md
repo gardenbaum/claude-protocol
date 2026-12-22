@@ -1,14 +1,11 @@
 ---
-id: metrics
-title: bd metrics
-slug: /cli-reference/metrics
-sidebar_position: 999
+title: "bd metrics"
+description: "Show or change anonymous usage-metrics settings"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc metrics`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd metrics
+Generated from `bd help --doc metrics`.
 
 Show whether anonymous usage metrics are on, see exactly what is sent, and
 turn them on or off.
@@ -25,9 +22,10 @@ any user-supplied text.
 
 ```
 bd metrics [flags]
+bd metrics [command]
 ```
 
-### bd metrics example
+## bd metrics example
 
 Show real examples of the anonymous metrics bd sends
 
@@ -35,7 +33,7 @@ Show real examples of the anonymous metrics bd sends
 bd metrics example [flags]
 ```
 
-### bd metrics off
+## bd metrics off
 
 Turn anonymous usage metrics off
 
@@ -43,7 +41,7 @@ Turn anonymous usage metrics off
 bd metrics off [flags]
 ```
 
-### bd metrics on
+## bd metrics on
 
 Turn anonymous usage metrics on
 

@@ -1,14 +1,11 @@
 ---
-id: federation
-title: bd federation
-slug: /cli-reference/federation
-sidebar_position: 999
+title: "bd federation"
+description: "Manage peer-to-peer federation (requires CGO)"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc federation`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd federation
+Generated from `bd help --doc federation`.
 
 Federation commands require CGO and the Dolt storage backend.
 

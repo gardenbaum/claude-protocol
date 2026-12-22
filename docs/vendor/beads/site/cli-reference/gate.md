@@ -1,14 +1,11 @@
 ---
-id: gate
-title: bd gate
-slug: /cli-reference/gate
-sidebar_position: 999
+title: "bd gate"
+description: "Manage async coordination gates"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc gate`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd gate
+Generated from `bd help --doc gate`.
 
 Gates are async wait conditions that block workflow steps.
 
@@ -20,9 +17,11 @@ Gate types:
   timer   - Expires after timeout (Phase 2)
   gh:run  - Waits for GitHub workflow (Phase 3)
   gh:pr   - Waits for PR merge (Phase 3)
-  bead    - Waits for cross-rig bead to close (Phase 4)
+  bead    - Waits for another bead to close (Phase 4)
 
-For bead gates, await_id format is &lt;rig&gt;:&lt;bead-id&gt; (e.g., "other-project:op-abc123").
+For bead gates, await_id may be a bead ID in this rig's database (e.g.,
+"bd-abc123") or the historical cross-rig form &lt;rig&gt;:&lt;bead-id&gt;. Cross-rig
+targets resolve through the bead ID's prefix route in routes.jsonl.
 
 Examples:
   bd gate list           # Show all open gates
@@ -32,10 +31,10 @@ Examples:
   bd gate resolve &lt;id&gt;   # Close a gate manually
 
 ```
-bd gate [flags]
+bd gate [command]
 ```
 
-### bd gate add-waiter
+## bd gate add-waiter
 
 Register an agent as a waiter on a gate bead.
 
@@ -48,7 +47,7 @@ This is used by 'bd done --phase-complete' to register for gate wake notificatio
 bd gate add-waiter <gate-id> <waiter> [flags]
 ```
 
-### bd gate check
+## bd gate check
 
 Evaluate gate conditions and automatically close resolved gates.
 
@@ -59,7 +58,7 @@ Gate types:
   gh:run   - Check GitHub Actions workflow runs
   gh:pr    - Check pull request merge status
   timer    - Check timer gates (auto-expire based on timeout)
-  bead     - Check cross-rig bead gates
+  bead     - Check bead gates
   all      - Check all gate types
 
 GitHub gates use the 'gh' CLI to query status:
@@ -70,7 +69,8 @@ A gate is resolved when:
   - gh:run: status=completed AND conclusion=success
   - gh:pr: state=MERGED
   - timer: current time &gt; created_at + timeout
-  - bead: target bead status=closed
+  - bead: target bead status=closed, or a bead an earlier check saw in
+    this rig no longer exists
 
 A gate is escalated when:
   - gh:run: status=completed AND conclusion in (failure, canceled)
@@ -81,7 +81,7 @@ Examples:
   bd gate check --type=gh    # Check only GitHub gates
   bd gate check --type=gh:run # Check only workflow run gates
   bd gate check --type=timer # Check only timer gates
-  bd gate check --type=bead  # Check only cross-rig bead gates
+  bd gate check --type=bead  # Check only bead gates
   bd gate check --dry-run    # Show what would happen without changes
   bd gate check --escalate   # Escalate expired/failed gates
 
@@ -98,7 +98,7 @@ bd gate check [flags]
   -t, --type string   Gate type to check (gh, gh:run, gh:pr, timer, bead, all)
 ```
 
-### bd gate create
+## bd gate create
 
 Create an ad-hoc gate issue that blocks another issue until resolved.
 
@@ -111,11 +111,16 @@ Gate types:
   gh:run  - Waits for GitHub Actions workflow
   gh:pr   - Waits for PR merge
 
+gh:run and gh:pr gates are checked in the current Git repository unless
+--repo names another, or the blocked issue carries a metadata.repo value.
+
 Examples:
   bd gate create --blocks bd-abc
   bd gate create --type=human --blocks bd-abc --reason="Need design review"
   bd gate create --type=timer --blocks bd-abc --timeout=2h
   bd gate create --type=gh:pr --blocks bd-abc --await-id=42
+  bd gate create --type=gh:pr --blocks bd-abc --await-id=42 --repo=owner/other-repo
+  bd gate create --blocks bd-abc --title="Gate: awaiting owner sign-off"
 
 ```
 bd gate create [flags]
@@ -127,11 +132,13 @@ bd gate create [flags]
       --await-id string   Condition identifier (run ID, PR number, etc.)
       --blocks string     Issue ID to block (required)
   -r, --reason string     Reason for the gate
+      --repo string       GitHub repository the gh:run/gh:pr condition is checked in (OWNER/REPO or HOST/OWNER/REPO); default: the blocked issue's metadata.repo, else the current repository
       --timeout string    Timeout duration (e.g., 2h, 30m)
+      --title string      Custom gate title (default: "Gate: <type>")
   -t, --type string       Gate type (human, timer, gh:run, gh:pr) (default "human")
 ```
 
-### bd gate discover
+## bd gate discover
 
 Discovers GitHub workflow run IDs for gates awaiting CI/CD completion.
 
@@ -143,6 +150,10 @@ queries recent GitHub workflow runs, and matches them using heuristics:
 
 Once matched, the gate's await_id is updated with the GitHub run ID, enabling
 subsequent polling to check the run's status.
+
+A gate whose metadata.repo targets another repository is only matched
+against runs queried from that repository, never against the current
+repository's runs of a same-named workflow.
 
 Examples:
   bd gate discover           # Auto-discover run IDs for all matching gates
@@ -162,14 +173,18 @@ bd gate discover [flags]
   -a, --max-age duration   Max age for gate/run matching (default 30m0s)
 ```
 
-### bd gate list
+## bd gate list
 
-List all gate issues in the current beads database.
+List gate issues.
+
+With no argument, lists all gate issues in the current beads database.
+With an [issue-id] argument, lists ONLY the gates that block that issue
+(its own dependency gates) — not every gate in the database.
 
 By default, shows only open gates. Use --all to include closed gates.
 
 ```
-bd gate list [flags]
+bd gate list [issue-id] [flags]
 ```
 
 **Flags:**
@@ -179,7 +194,7 @@ bd gate list [flags]
   -n, --limit int   Limit results (default 50) (default 50)
 ```
 
-### bd gate resolve
+## bd gate resolve
 
 Close a gate issue to unblock the step waiting on it.
 
@@ -196,7 +211,7 @@ bd gate resolve <gate-id> [flags]
   -r, --reason string   Reason for resolving the gate
 ```
 
-### bd gate show
+## bd gate show
 
 Display details of a gate issue including its waiters.
 

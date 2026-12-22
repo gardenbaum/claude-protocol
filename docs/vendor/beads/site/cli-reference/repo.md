@@ -1,14 +1,11 @@
 ---
-id: repo
-title: bd repo
-slug: /cli-reference/repo
-sidebar_position: 999
+title: "bd repo"
+description: "Manage multiple repository configuration"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc repo`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd repo
+Generated from `bd help --doc repo`.
 
 Configure and manage multiple repository support for multi-repo hydration.
 
@@ -31,10 +28,10 @@ Examples:
   bd repo sync                       # Sync from all configured repos
 
 ```
-bd repo [flags]
+bd repo [command]
 ```
 
-### bd repo add
+## bd repo add
 
 Add a repository path to the repos.additional list in config.yaml.
 
@@ -48,13 +45,7 @@ shared across all clones of this repository.
 bd repo add <path> [flags]
 ```
 
-**Flags:**
-
-```
-      --json   Output JSON
-```
-
-### bd repo list
+## bd repo list
 
 List all repositories configured in .beads/config.yaml.
 
@@ -65,13 +56,7 @@ repositories configured for hydration.
 bd repo list [flags]
 ```
 
-**Flags:**
-
-```
-      --json   Output JSON
-```
-
-### bd repo remove
+## bd repo remove
 
 Remove a repository path from the repos.additional list in config.yaml.
 
@@ -85,13 +70,7 @@ that came from the removed repository.
 bd repo remove <path> [flags]
 ```
 
-**Flags:**
-
-```
-      --json   Output JSON
-```
-
-### bd repo sync
+## bd repo sync
 
 Synchronize issues from all configured additional repositories.
 
@@ -108,6 +87,5 @@ bd repo sync [flags]
 **Flags:**
 
 ```
-      --json      Output JSON
       --verbose   Show detailed sync progress
 ```

@@ -1,14 +1,11 @@
 ---
-id: export
-title: bd export
-slug: /cli-reference/export
-sidebar_position: 220
+title: "bd export"
+description: "Export issues to JSONL format"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc export`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd export
+Generated from `bd help --doc export`.
 
 Export all issues to JSONL (newline-delimited JSON) format.
 
@@ -42,9 +39,11 @@ bd export [flags]
 **Flags:**
 
 ```
-      --all                Include all records (infra, templates, gates, memories)
-      --include-infra      Include infrastructure beads (agents, roles, messages)
-      --include-memories   Include persistent memories (from 'bd remember') in the export
-  -o, --output string      Output file path (default: stdout)
-      --scrub              Exclude test/pollution records
+      --all                         Include all records (infra, templates, gates, memories)
+      --exclude-owner stringArray   Exclude issues created by this identity (repeatable; also reads export.exclude_owners config)
+      --include-infra               Include infrastructure beads (agents, roles, messages)
+      --include-memories            Include persistent memories (from 'bd remember') in the export
+  -o, --output string               Output file path (default: stdout)
+      --scrub                       Exclude test/pollution records
+      --verbose                     Print filtered issue count when owners are excluded
 ```

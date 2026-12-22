@@ -1,14 +1,11 @@
 ---
-id: duplicate
-title: bd duplicate
-slug: /cli-reference/duplicate
-sidebar_position: 999
+title: "bd duplicate"
+description: "Mark an issue as a duplicate of another"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc duplicate`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd duplicate
+Generated from `bd help --doc duplicate`.
 
 Mark an issue as a duplicate of a canonical issue.
 

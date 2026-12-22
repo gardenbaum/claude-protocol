@@ -1,14 +1,11 @@
 ---
-id: config
-title: bd config
-slug: /cli-reference/config
-sidebar_position: 420
+title: "bd config"
+description: "Manage configuration settings"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc config`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd config
+Generated from `bd help --doc config`.
 
 Manage configuration settings for external integrations and preferences.
 
@@ -20,9 +17,14 @@ Common namespaces:
   - jira.*            Jira integration settings
   - linear.*          Linear integration settings
   - github.*          GitHub integration settings
+  - gitlab.*          GitLab integration settings
+  - ado.*             Azure DevOps integration settings
+  - notion.*          Notion integration settings
   - custom.*          Custom integration settings
   - status.*          Issue status configuration
+  - claim.*           Claim arbitration settings (pool-aware claiming)
   - doctor.suppress.* Suppress specific bd doctor warnings (GH#1095)
+  - lint.*            Additional per-type lint sections (stored in config.yaml)
 
 Auto-Export (config.yaml):
   Optional JSONL export to .beads/issues.jsonl after write commands (throttled).
@@ -55,6 +57,18 @@ Custom Status States:
   This enables issues to use statuses like 'awaiting_review' in addition to
   the built-in statuses (open, in_progress, blocked, deferred, closed).
 
+Claim Pools:
+  A dispatcher can pre-assign issues to a pool pseudo-assignee (e.g.
+  "fable-crew") and let any actor take them with --claim. List the pool
+  aliases in the claim.pools config key, comma-separated:
+
+    bd config set claim.pools "fable-crew,night-crew"
+
+  Issues assigned to a real actor (or to an alias not in the list) keep
+  their anti-steal protection. Pool takes carry the normal lease; note
+  that if a taker's lease expires, bd reclaim returns the issue to the
+  unassigned pool, not to the pool alias it was dispatched to.
+
 Suppressing Doctor Warnings:
   Suppress specific bd doctor warnings by check name slug:
     bd config set doctor.suppress.pending-migrations true
@@ -71,18 +85,20 @@ Examples:
   bd config set jira.url "https://company.atlassian.net"
   bd config set jira.project "PROJ"
   bd config set status.custom "awaiting_review,awaiting_testing"
+  bd config set claim.pools "fable-crew,night-crew"    # Pool aliases claimable by any actor
   bd config set doctor.suppress.pending-migrations true
   bd config set dolt.debug true                        # Enable Dolt sql-server debug mode (loglevel=debug, --prof cpu)
   bd config set dolt.local-only true                   # Skip wiring a Dolt sync remote during bd init
+  bd config set lint.sections.epic "Standards scorecard, Cost"   # Extra sections bd lint requires for epics
   bd config get export.auto
   bd config list
   bd config unset jira.url
 
 ```
-bd config [flags]
+bd config [command]
 ```
 
-### bd config apply
+## bd config apply
 
 Reconcile actual system state to match declared configuration.
 
@@ -110,7 +126,7 @@ bd config apply [flags]
       --dry-run   Show what would change without making modifications
 ```
 
-### bd config drift
+## bd config drift
 
 Detect drift between declared configuration and actual system state.
 
@@ -134,7 +150,7 @@ Examples:
 bd config drift [flags]
 ```
 
-### bd config get
+## bd config get
 
 Get a configuration value
 
@@ -142,7 +158,7 @@ Get a configuration value
 bd config get <key> [flags]
 ```
 
-### bd config list
+## bd config list
 
 List all configuration
 
@@ -150,7 +166,7 @@ List all configuration
 bd config list [flags]
 ```
 
-### bd config set
+## bd config set
 
 Set a configuration value
 
@@ -164,7 +180,7 @@ bd config set <key> <value> [flags]
       --force-git-tracked   Allow writing secret keys to git-tracked config files (use with caution)
 ```
 
-### bd config set-many
+## bd config set-many
 
 Set multiple configuration values at once with a single auto-commit and auto-push.
 
@@ -186,7 +202,7 @@ bd config set-many <key=value>... [flags]
       --force-git-tracked   Allow writing secret keys to git-tracked config files (use with caution)
 ```
 
-### bd config show
+## bd config show
 
 Display a unified view of all effective configuration across all sources
 with annotations showing where each value comes from.
@@ -216,7 +232,7 @@ bd config show [flags]
       --source string   Filter by source (e.g., config.yaml, env, default, metadata, database, git)
 ```
 
-### bd config unset
+## bd config unset
 
 Delete a configuration value
 
@@ -224,7 +240,7 @@ Delete a configuration value
 bd config unset <key> [flags]
 ```
 
-### bd config validate
+## bd config validate
 
 Validate sync-related configuration settings.
 

@@ -6,6 +6,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [Unreleased]
+
+### Changed
+- **Vendored Beads docs bumped to v1.4.2** (`581c4b78`, was `8e4e59d3`). Beads
+  moved its docs from `website/docs` to `docs`, so `scripts/docs-sync-beads.sh`
+  follows the new layout, checks it before touching the vendored copy and really
+  removes the non-Claude integrations. `guides/WORKTREES.md` and
+  `guides/MULTI_REPO_MIGRATION.md` are now `site/reference/worktrees.md` and
+  `site/multi-agent/multi-repo-migration.md`.
+- **`beads-workflow` rule checked against bd 1.4.2** — new: the one-way schema
+  migration needs the user's consent. Corrected: `bd metrics` is anonymous usage
+  telemetry, `bd compact` squashes Dolt history (issue compaction is
+  `bd admin compact`), `bd doctor` needs server mode, and `bd worktree list`
+  shows `local` when `.beads/` is tracked.
+
+### Fixed
+- **`go install` fallback for bd** used `github.com/gastownhall/beads`, which
+  fails because the module still declares `github.com/steveyegge/beads`.
+
+### Removed
+- Duplicate `docs-sync-beads` task in `.mise.toml`; `mise.toml` has the one that
+  runs the script.
+
 ## [3.9.0] - 2026-07-28
 
 ### Removed

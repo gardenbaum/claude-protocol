@@ -1,14 +1,11 @@
 ---
-id: rename
-title: bd rename
-slug: /cli-reference/rename
-sidebar_position: 999
+title: "bd rename"
+description: "Rename an issue ID"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc rename`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd rename
+Generated from `bd help --doc rename`.
 
 Rename an issue from one ID to another.
 

@@ -1,14 +1,11 @@
 ---
-id: cook
-title: bd cook
-slug: /cli-reference/cook
-sidebar_position: 999
+title: "bd cook"
+description: "Compile a formula into a proto (ephemeral by default)"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc cook`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd cook
+Generated from `bd help --doc cook`.
 
 Cook transforms a .formula.json file into a proto.
 

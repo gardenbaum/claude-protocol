@@ -1,14 +1,11 @@
 ---
-id: ado
-title: bd ado
-slug: /cli-reference/ado
-sidebar_position: 999
+title: "bd ado"
+description: "Azure DevOps integration commands"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc ado`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd ado
+Generated from `bd help --doc ado`.
 
 Commands for syncing issues between beads and Azure DevOps.
 
@@ -20,10 +17,10 @@ Configuration can be set via 'bd config' or environment variables:
   ado.url / AZURE_DEVOPS_URL              - Custom base URL (on-prem)
 
 ```
-bd ado [flags]
+bd ado [command]
 ```
 
-### bd ado projects
+## bd ado projects
 
 List Azure DevOps projects that the configured token has access to.
 
@@ -31,7 +28,7 @@ List Azure DevOps projects that the configured token has access to.
 bd ado projects [flags]
 ```
 
-### bd ado pull
+## bd ado pull
 
 Pull one or more items from Azure DevOps.
 
@@ -48,7 +45,7 @@ bd ado pull [refs...] [flags]
       --dry-run   Preview pull without making changes
 ```
 
-### bd ado push
+## bd ado push
 
 Push one or more beads issues to Azure DevOps.
 
@@ -65,7 +62,7 @@ bd ado push [bead-ids...] [flags]
       --dry-run   Preview push without making changes
 ```
 
-### bd ado status
+## bd ado status
 
 Display current Azure DevOps configuration and sync status.
 
@@ -73,7 +70,7 @@ Display current Azure DevOps configuration and sync status.
 bd ado status [flags]
 ```
 
-### bd ado sync
+## bd ado sync
 
 Synchronize issues between beads and Azure DevOps.
 

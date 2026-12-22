@@ -1,14 +1,11 @@
 ---
-id: todo
-title: bd todo
-slug: /cli-reference/todo
-sidebar_position: 999
+title: "bd todo"
+description: "Manage TODO items (convenience wrapper for task issues)"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc todo`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd todo
+Generated from `bd help --doc todo`.
 
 Manage TODO items as lightweight task issues.
 
@@ -22,9 +19,10 @@ TODOs can be promoted to full issues by changing type or priority:
 
 ```
 bd todo [flags]
+bd todo [command]
 ```
 
-### bd todo add
+## bd todo add
 
 Add a new TODO item
 
@@ -39,7 +37,7 @@ bd todo add <title> [flags]
   -p, --priority int         Priority (0-4, default 2) (default 2)
 ```
 
-### bd todo done
+## bd todo done
 
 Mark TODO(s) as done
 
@@ -53,7 +51,7 @@ bd todo done <id> [<id>...] [flags]
       --reason string   Reason for closing (default: Completed)
 ```
 
-### bd todo list
+## bd todo list
 
 List TODO items
 

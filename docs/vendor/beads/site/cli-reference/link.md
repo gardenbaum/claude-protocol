@@ -1,14 +1,11 @@
 ---
-id: link
-title: bd link
-slug: /cli-reference/link
-sidebar_position: 999
+title: "bd link"
+description: "Link two issues with a dependency"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc link`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd link
+Generated from `bd help --doc link`.
 
 Link two issues with a dependency.
 

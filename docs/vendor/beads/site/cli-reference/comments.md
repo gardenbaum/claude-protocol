@@ -1,14 +1,11 @@
 ---
-id: comments
-title: bd comments
-slug: /cli-reference/comments
-sidebar_position: 999
+title: "bd comments"
+description: "View or manage comments on an issue"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc comments`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd comments
+Generated from `bd help --doc comments`.
 
 View or manage comments on an issue.
 
@@ -27,6 +24,7 @@ Examples:
 
 ```
 bd comments [issue-id] [flags]
+bd comments [command]
 ```
 
 **Flags:**
@@ -35,7 +33,7 @@ bd comments [issue-id] [flags]
       --local-time   Show timestamps in local time instead of UTC
 ```
 
-### bd comments add
+## bd comments add
 
 Add a comment to an issue.
 
@@ -47,7 +45,7 @@ Examples:
   bd comments add bd-123 -f notes.txt
 
 ```
-bd comments add [issue-id] [text] [flags]
+bd comments add [issue-id] [text...] [flags]
 ```
 
 **Flags:**
@@ -57,7 +55,7 @@ bd comments add [issue-id] [text] [flags]
   -f, --file string     Read comment text from file
 ```
 
-### bd comments list
+## bd comments list
 
 Invalid — use bd comments &lt;issue-id&gt; to list comments
 

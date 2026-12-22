@@ -1,14 +1,11 @@
 ---
-id: duplicates
-title: bd duplicates
-slug: /cli-reference/duplicates
-sidebar_position: 999
+title: "bd duplicates"
+description: "Find and optionally merge duplicate issues"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc duplicates`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd duplicates
+Generated from `bd help --doc duplicates`.
 
 Find issues with identical content (title, description, design, acceptance criteria).
 Groups issues by content hash and reports duplicates with suggested merge targets.

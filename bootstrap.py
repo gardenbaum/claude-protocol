@@ -985,7 +985,9 @@ def install_beads(project_dir: Path, dry_run: bool = False, jsonl: bool = False)
         for method, cmd in [
             ("Homebrew", ["brew", "install", "gastownhall/beads/bd"]),
             ("npm", ["npm", "install", "-g", "@beads/bd"]),
-            ("go", ["go", "install", "github.com/gastownhall/beads/cmd/bd@latest"]),
+            # The Go module path is still steveyegge/beads; the repo's own path
+            # fails with a "module declares its path as" error.
+            ("go", ["go", "install", "github.com/steveyegge/beads/cmd/bd@latest"]),
         ]:
             if shutil.which(cmd[0]):
                 try:

@@ -1,14 +1,11 @@
 ---
-id: info
-title: bd info
-slug: /cli-reference/info
-sidebar_position: 999
+title: "bd info"
+description: "Show database information"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc info`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd info
+Generated from `bd help --doc info`.
 
 Display information about the current database.
 
@@ -33,7 +30,6 @@ bd info [flags]
 **Flags:**
 
 ```
-      --json        Output in JSON format
       --schema      Include schema information in output
       --thanks      Show thank you page for contributors
       --whats-new   Show agent-relevant changes from recent versions

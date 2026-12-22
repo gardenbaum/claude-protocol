@@ -1,14 +1,11 @@
 ---
-id: promote
-title: bd promote
-slug: /cli-reference/promote
-sidebar_position: 999
+title: "bd promote"
+description: "Promote a wisp to a permanent bead"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc promote`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd promote
+Generated from `bd help --doc promote`.
 
 Promote a wisp (ephemeral issue) to a permanent bead.
 

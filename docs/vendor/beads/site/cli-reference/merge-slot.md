@@ -1,14 +1,11 @@
 ---
-id: merge-slot
-title: bd merge-slot
-slug: /cli-reference/merge-slot
-sidebar_position: 999
+title: "bd merge-slot"
+description: "Manage merge-slot gates for serialized conflict resolution"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc merge-slot`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd merge-slot
+Generated from `bd help --doc merge-slot`.
 
 Merge-slot gates serialize conflict resolution in the merge queue.
 
@@ -30,10 +27,10 @@ Examples:
   bd merge-slot release             # Release the slot
 
 ```
-bd merge-slot [flags]
+bd merge-slot [command]
 ```
 
-### bd merge-slot acquire
+## bd merge-slot acquire
 
 Attempt to acquire the merge slot for exclusive access.
 
@@ -57,7 +54,7 @@ bd merge-slot acquire [flags]
       --wait            Add to waiters list if slot is held
 ```
 
-### bd merge-slot check
+## bd merge-slot check
 
 Check if the merge slot is available or held.
 
@@ -70,7 +67,7 @@ Returns:
 bd merge-slot check [flags]
 ```
 
-### bd merge-slot create
+## bd merge-slot create
 
 Create a merge slot bead for serialized conflict resolution.
 
@@ -81,7 +78,7 @@ The slot is created with status=open (available).
 bd merge-slot create [flags]
 ```
 
-### bd merge-slot release
+## bd merge-slot release
 
 Release the merge slot after conflict resolution is complete.
 

@@ -172,8 +172,8 @@ npx @gardenbaum/claude-protocol init  # works in any project
 
 The current `bd` reference is vendored under `docs/vendor/beads/` (committed, offline) so the
 `beads-workflow` rule can be kept accurate against real `bd` behavior. Start at the relevance
-triage in [`docs/beads-reading-guide.md`](docs/beads-reading-guide.md); refresh to the latest
-upstream with `mise run docs-sync-beads`. Not shipped to npm — it lives only in this repo.
+triage in [`docs/beads-reading-guide.md`](docs/beads-reading-guide.md); refresh to the pinned
+Beads release (currently v1.4.2) with `mise run docs-sync-beads`. Not shipped to npm — it lives only in this repo.
 
 ## Upgrade
 

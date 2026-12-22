@@ -1,14 +1,11 @@
 ---
-id: create-form
-title: bd create-form
-slug: /cli-reference/create-form
-sidebar_position: 999
+title: "bd create-form"
+description: "Create a new issue using an interactive form"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc create-form`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd create-form
+Generated from `bd help --doc create-form`.
 
 Create a new issue using an interactive terminal form.
 

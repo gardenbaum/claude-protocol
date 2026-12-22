@@ -1,14 +1,11 @@
 ---
-id: quickstart
-title: bd quickstart
-slug: /cli-reference/quickstart
-sidebar_position: 999
+title: "bd quickstart"
+description: "Quick start guide for bd"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc quickstart`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd quickstart
+Generated from `bd help --doc quickstart`.
 
 Display a quick start guide showing common bd workflows and patterns.
 

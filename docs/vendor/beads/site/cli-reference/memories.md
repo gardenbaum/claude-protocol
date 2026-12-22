@@ -1,14 +1,11 @@
 ---
-id: memories
-title: bd memories
-slug: /cli-reference/memories
-sidebar_position: 999
+title: "bd memories"
+description: "List or search persistent memories"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc memories`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd memories
+Generated from `bd help --doc memories`.
 
 List all memories, or search by keyword.
 

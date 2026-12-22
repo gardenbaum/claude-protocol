@@ -1,14 +1,11 @@
 ---
-id: jira
-title: bd jira
-slug: /cli-reference/jira
-sidebar_position: 999
+title: "bd jira"
+description: "Jira integration commands"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc jira`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd jira
+Generated from `bd help --doc jira`.
 
 Synchronize issues between beads and Jira.
 
@@ -34,10 +31,10 @@ Examples:
   bd jira status              # Show sync status
 
 ```
-bd jira [flags]
+bd jira [command]
 ```
 
-### bd jira pull
+## bd jira pull
 
 Pull one or more items from Jira.
 
@@ -54,7 +51,7 @@ bd jira pull [refs...] [flags]
       --dry-run   Preview pull without making changes
 ```
 
-### bd jira push
+## bd jira push
 
 Push one or more beads issues to Jira.
 
@@ -71,7 +68,7 @@ bd jira push [bead-ids...] [flags]
       --dry-run   Preview push without making changes
 ```
 
-### bd jira status
+## bd jira status
 
 Show the current Jira sync status, including:
   - Last sync timestamp
@@ -83,7 +80,7 @@ Show the current Jira sync status, including:
 bd jira status [flags]
 ```
 
-### bd jira sync
+## bd jira sync
 
 Synchronize issues between beads and Jira.
 

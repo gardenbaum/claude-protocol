@@ -58,7 +58,7 @@ Don't try to fix it now (unless trivial). Create the bead so it's not forgotten.
    ```
    In bd 1.0.2+ the worktree auto-detects the shared database via the common git directory (`git-common-dir`) — no `.beads/redirect` file is needed (it is obsolete). All bd commands from inside the worktree operate on the single shared database from the main repo.
 
-   **Status labels `none` / `local (no redirect)` are normal.** `bd worktree list` shows `none` and `bd worktree info` shows `local (no redirect)` — these are cosmetic. The database is still shared (`bd list` from inside a fresh worktree sees the shared tasks). Do NOT treat `none`/`local` as a sign of breakage.
+   **Status labels `local` / `none` are normal.** `bd worktree list` shows `local` when `.beads/` is tracked in git and `none` when it is not; `bd worktree info` shows `local (no redirect)`. These are cosmetic. The database is still shared (`bd list` from inside a fresh worktree sees the shared tasks). Do NOT treat `none`/`local` as a sign of breakage.
 
    **Protection against a stray `.beads/issues.jsonl` in the worktree** is `export.git-add false` plus `/issues.jsonl` in `.gitignore` (set up by bootstrap) — NOT a check of the worktree's shared status.
 3. Mark in progress: `bd update {BEAD_ID} --status in_progress`
@@ -101,41 +101,34 @@ Execute ALL steps in order:
 
 CLI: `bd prime` for the full workflow + command reference (auto-injected at session start), `bd <cmd> --help` for details. Prefer `--json` when parsing bd output programmatically.
 
-## Beads v1.1.0 — features the workflow relies on
+## Beads v1.4.2 — behavior the workflow relies on
 
-These were added or changed in Beads v1.1.0. The bootstrap and the workflow
-expect them; the project may be on v1.0.x, in which case treat the affected
-sections as soft guidance rather than hard rules.
+Checked against bd 1.4.2. On an older bd, treat these as soft guidance and
+let `bd <cmd> --help` decide.
 
-- **`bd init --init-if-missing`** (idempotent) — bootstrap calls this when the
-  installed `bd` supports it, so re-running `python bootstrap.py` on an
-  already-initialized project is safe. No more "database already exists".
-- **`bd prime` divergence reminder** — when `AGENTS.md` and `CLAUDE.md` drift
-  out of sync (different orchestrator body, different bead section, different
-  project description), `bd prime` prints a one-shot nudge at session start.
-  Treat it as a TODO, not as a blocker: read both files, decide which is
-  canonical, sync the other. The shared body lives in
-  `templates/AGENTS.md` and `templates/CLAUDE.md` — diffing the
-  installed `CLAUDE.md` against `AGENTS.md` is enough.
-- **`bd metrics` with first-run consent** — `bd metrics` is the new
-  observability surface (throughput, ready backlog, dep-graph health). The
-  first run prints a one-line consent notice. **Do not run `bd metrics`
-  without explicit user consent in this session** — the consent gate lives
-  in the user, not in the workflow. If the user has already opted in once,
-  subsequent runs are silent.
-- **Sync repair cascade** — pull-time merge conflicts that used to strand
-  the clone now auto-resolve (mixed-schema, dep-violation, drift). If a
-  conflict still surfaces, the message is a recovery path, not a stack
-  trace: read it, do what it says, then `bd doctor` to confirm clean state.
-- **Compaction-archive-before-discard** — `bd compact` no longer loses data;
-  it archives first and `bd restore` is wired in. If you (or the user)
-  compacted before and the bead vanished, `bd restore {ID}` shows the
-  archived content (read-only by default; pass `--apply` to actually
-  write the original back and step the compaction level down).
-- **`bd doctor` drift detection** — schema-migration content skew between
-  the local DB and the cached remote ref is now flagged, not silent. The
-  session-start hook surfaces any drift; if it does, `bd doctor` is the
-  first command to run, not the last.
+- **`bd init --init-if-missing`** (idempotent, since v1.1.0) — bootstrap calls
+  this when the installed `bd` supports it, so re-running bootstrap on an
+  already-initialized project is safe.
+- **Schema migration needs the user's consent** — bd 1.4.x refuses a store
+  created by 1.3.x or older until it is migrated, and the migration is
+  **one-way**: older `bd` versions cannot open the store afterwards. Never run
+  `bd migrate schema` or set `BD_ALLOW_MIGRATE` / `BD_ALLOW_REMOTE_MIGRATE` on
+  your own. Tell the user, and have every machine that shares the database
+  upgrade together.
+- **`bd prime` two-files reminder** — when `AGENTS.md` and `CLAUDE.md` are
+  separate files that both carry the bd section, `bd prime` adds a note. It
+  does not compare their content: mirror substantive edits across both.
+- **`bd metrics` is anonymous usage telemetry**, not project statistics. It
+  shows and switches what bd sends upstream (`bd metrics on|off`). Whether it
+  is on is the user's choice, so do not change it unasked. For project numbers
+  use `bd status`.
+- **`bd compact` squashes old Dolt history**; it does not summarize issues.
+  That is `bd admin compact`, which archives the original text first:
+  `bd restore {ID}` shows it, `--apply` writes it back. Run neither unasked.
+- **`bd doctor` needs server mode** — in the default embedded mode only
+  `--check=artifacts`, `--check=conventions` and `--check=pollution` work. When
+  a sync or an open fails there, follow the recovery steps in bd's own error
+  message.
 
 ## Banned
 

@@ -1,14 +1,11 @@
 ---
-id: priority
-title: bd priority
-slug: /cli-reference/priority
-sidebar_position: 999
+title: "bd priority"
+description: "Set the priority of an issue"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc priority`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd priority
+Generated from `bd help --doc priority`.
 
 Set the priority of an issue.
 

@@ -1,14 +1,11 @@
 ---
-id: upgrade
-title: bd upgrade
-slug: /cli-reference/upgrade
-sidebar_position: 999
+title: "bd upgrade"
+description: "Check and manage bd version upgrades"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc upgrade`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd upgrade
+Generated from `bd help --doc upgrade`.
 
 Commands for checking bd version upgrades and reviewing changes.
 
@@ -20,10 +17,10 @@ The upgrade command helps you stay aware of bd version changes:
 Version tracking is automatic - bd updates metadata.json on every run.
 
 ```
-bd upgrade [flags]
+bd upgrade [command]
 ```
 
-### bd upgrade ack
+## bd upgrade ack
 
 Mark the current bd version as acknowledged.
 
@@ -42,7 +39,7 @@ Examples:
 bd upgrade ack [flags]
 ```
 
-### bd upgrade review
+## bd upgrade review
 
 Show what's new in bd since the last version you used.
 
@@ -60,7 +57,7 @@ Examples:
 bd upgrade review [flags]
 ```
 
-### bd upgrade status
+## bd upgrade status
 
 Check if bd has been upgraded since you last used it.
 

@@ -1,10 +1,7 @@
 ---
-id: formulas
 title: Formulas
-sidebar_position: 3
+description: Writing declarative TOML or JSON workflow templates with steps, variables, dependencies, gates, and aspects, then cooking them into protos.
 ---
-
-# Formulas
 
 Formulas are declarative workflow templates.
 
@@ -109,11 +106,24 @@ title = "Deploy {{version}} to {{environment}}"
 
 ## Step Types
 
-| Type | Description |
-|------|-------------|
-| `task` | Normal work step (default) |
-| `human` | Requires human action |
-| `gate` | Async coordination point |
+A step's `type` sets the issue type of the bead it creates: `task`
+(default), `bug`, `feature`, `epic`, `chore`, `gate`, or a custom type
+registered in `types.custom`. At `bd mol pour` and `bd cook --persist`, a
+type that is neither built in nor registered falls back to `task` with a
+warning.
+
+`type = "gate"` has two forms:
+
+- **With a `[steps.gate]` block** (an exit-gate): the step becomes a `task`
+  bead holding the preparation work, plus a companion `gate` bead that the
+  task blocks. Other steps that reference the step id wait for both, so they
+  run only after the work is done and the gate is resolved.
+- **Without a `[steps.gate]` block**: the step becomes a single `gate` bead
+  with no await condition. It is hidden from `bd ready` and is resolved by
+  hand.
+
+Async waits and sign-offs are expressed with a `[steps.gate]` block — see
+[Gates](#gates) and [Gates in formulas](/workflows/gates#gates-in-formulas).
 
 ## Dependencies
 
@@ -147,24 +157,66 @@ title = "Deploy"
 needs = ["test-unit", "test-integration"]  # Waits for both
 ```
 
-## Gates
+### Conditional steps
 
-Add gates for async coordination:
+A step with a `condition` is left out of a pour when the condition evaluates
+false against the pour's variables, and its children go with it:
 
 ```toml
-[[steps]]
-id = "approval"
-title = "Manager approval"
-type = "human"
+[vars.deploy]
+default = "false"
 
-[steps.gate]
-type = "human"
-approvers = ["manager"]
+[[steps]]
+id = "test"
+title = "Run tests"
 
 [[steps]]
 id = "deploy"
 title = "Deploy to production"
-needs = ["approval"]
+needs = ["test"]
+condition = "{{deploy}} == true"
+```
+
+Nothing names `deploy`, so leaving it out changes nothing else. A step that
+stays in the pour should not name a step the pour leaves out in its `needs`,
+`depends_on`, or `waits_for` spawner: in releases after v1.3.2 the pour fails
+with a formula validation error naming both steps and the condition (v1.3.2
+and earlier pour the step with that dependency silently dropped). Give the
+dependent step the same condition, or depend only on steps that are always
+poured.
+
+## Gates
+
+Add gates for async coordination. A `[steps.gate]` on an ordinary step is an
+entry-gate: the step waits for the gate before it can start.
+
+```toml
+[[steps]]
+id = "deploy"
+title = "Deploy to production"
+
+[steps.gate]
+type = "timer"
+timeout = "1h"    # deploy waits until bd gate check closes the timer, 1h after pour
+```
+
+On a step declared `type = "gate"` it is an exit-gate: the step is the
+preparation work for the gate's decision, and its task blocks the gate.
+Steps that reference it wait for both that work and the gate.
+
+```toml
+[[steps]]
+id = "approval"
+title = "Prepare the release for manager approval"
+type = "gate"
+
+[steps.gate]
+type = "human"
+
+[[steps]]
+id = "deploy"
+title = "Deploy to production"
+needs = ["approval"]   # waits for the prep task and for bd gate resolve
 ```
 
 ## Aspects (Cross-cutting)
@@ -188,26 +240,28 @@ title = "Security scan before {step.title}"
 Formulas are searched in order:
 1. `.beads/formulas/` (project-level)
 2. `~/.beads/formulas/` (user-level)
-3. Built-in formulas
+
+`bd formula list` shows everything visible on the search paths.
 
 ## Using Formulas
 
 ```bash
 # List available formulas
-bd mol list
+bd formula list
 
-# Pour formula into molecule
-bd pour <formula-name> --var key=value
+# Cook the formula into a proto, then pour it into a molecule
+bd cook <formula-file>
+bd mol pour <proto-id> --var key=value
 
 # Preview what would be created
-bd pour <formula-name> --dry-run
+bd mol pour <proto-id> --dry-run
 ```
 
 ## Creating Custom Formulas
 
 1. Create file: `.beads/formulas/my-workflow.formula.toml`
 2. Define structure (see examples above)
-3. Use with: `bd pour my-workflow`
+3. Use with: `bd cook my-workflow` then `bd mol pour <proto-id>`
 
 ## Example: Release Formula
 

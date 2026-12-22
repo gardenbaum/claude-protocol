@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
 
-## [Unreleased]
+## [3.9.1] - 2026-12-22
 
 ### Changed
 - **Vendored Beads docs bumped to v1.4.2** (`581c4b78`, was `8e4e59d3`). Beads

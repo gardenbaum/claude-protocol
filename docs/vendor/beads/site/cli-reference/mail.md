@@ -1,14 +1,11 @@
 ---
-id: mail
-title: bd mail
-slug: /cli-reference/mail
-sidebar_position: 999
+title: "bd mail"
+description: "Delegate to mail provider (e.g., gt mail)"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc mail`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd mail
+Generated from `bd help --doc mail`.
 
 Delegates mail operations to an external mail provider.
 
@@ -18,11 +15,12 @@ by delegating to the configured mail provider.
 
 Configuration (checked in order):
   1. BEADS_MAIL_DELEGATE or BD_MAIL_DELEGATE environment variable
-  2. 'mail.delegate' config setting (bd config set mail.delegate "gt mail")
+  2. 'mail.delegate' in user-global config (~/.config/bd/config.yaml;
+     project .beads/config.yaml and workspace database settings are ignored)
 
 Examples:
-  # Configure delegation (one-time setup)
-  export BEADS_MAIL_DELEGATE="gt mail"
+  # Configure delegation (one-time setup in ~/.config/bd/config.yaml)
+  `export BEADS_MAIL_DELEGATE="gt mail"`
   # or
   bd config set mail.delegate "gt mail"
 

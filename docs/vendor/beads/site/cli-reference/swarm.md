@@ -1,14 +1,11 @@
 ---
-id: swarm
-title: bd swarm
-slug: /cli-reference/swarm
-sidebar_position: 999
+title: "bd swarm"
+description: "Swarm management for structured epics"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc swarm`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd swarm
+Generated from `bd help --doc swarm`.
 
 Swarm management commands for coordinating parallel work on epics.
 
@@ -16,10 +13,10 @@ A swarm is a structured body of work defined by an epic and its children,
 with dependencies forming a DAG (directed acyclic graph) of work.
 
 ```
-bd swarm [flags]
+bd swarm [command]
 ```
 
-### bd swarm create
+## bd swarm create
 
 Create a swarm molecule to orchestrate parallel work on an epic.
 
@@ -49,7 +46,7 @@ bd swarm create [epic-id] [flags]
       --force                Create new swarm even if one already exists
 ```
 
-### bd swarm list
+## bd swarm list
 
 List all swarm molecules with their status.
 
@@ -66,7 +63,7 @@ Examples:
 bd swarm list [flags]
 ```
 
-### bd swarm status
+## bd swarm status
 
 Show the current status of a swarm, computed from beads.
 
@@ -92,7 +89,7 @@ Examples:
 bd swarm status [epic-or-swarm-id] [flags]
 ```
 
-### bd swarm validate
+## bd swarm validate
 
 Validate an epic's structure to ensure it's ready for swarm execution.
 

@@ -1,22 +1,19 @@
 ---
-id: notion
-title: bd notion
-slug: /cli-reference/notion
-sidebar_position: 999
+title: "bd notion"
+description: "Notion integration commands"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc notion`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd notion
+Generated from `bd help --doc notion`.
 
 Commands for syncing issues between beads and Notion.
 
 ```
-bd notion [flags]
+bd notion [command]
 ```
 
-### bd notion connect
+## bd notion connect
 
 Connect bd to an existing Notion database or data source
 
@@ -30,7 +27,7 @@ bd notion connect [flags]
       --url string   Existing Notion database or data source URL
 ```
 
-### bd notion init
+## bd notion init
 
 Create a dedicated Beads database in Notion
 
@@ -45,7 +42,7 @@ bd notion init [flags]
       --title string    Database title (default "Beads Issues")
 ```
 
-### bd notion pull
+## bd notion pull
 
 Pull one or more items from Notion.
 
@@ -62,7 +59,7 @@ bd notion pull [refs...] [flags]
       --dry-run   Preview pull without making changes
 ```
 
-### bd notion push
+## bd notion push
 
 Push one or more beads issues to Notion.
 
@@ -79,7 +76,7 @@ bd notion push [bead-ids...] [flags]
       --dry-run   Preview push without making changes
 ```
 
-### bd notion status
+## bd notion status
 
 Show Notion sync status
 
@@ -87,7 +84,7 @@ Show Notion sync status
 bd notion status [flags]
 ```
 
-### bd notion sync
+## bd notion sync
 
 Synchronize issues between beads and Notion.
 

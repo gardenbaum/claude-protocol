@@ -1,14 +1,11 @@
 ---
-id: edit
-title: bd edit
-slug: /cli-reference/edit
-sidebar_position: 999
+title: "bd edit"
+description: "Edit an issue field in $EDITOR"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc edit`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd edit
+Generated from `bd help --doc edit`.
 
 Edit an issue field using your configured $EDITOR.
 

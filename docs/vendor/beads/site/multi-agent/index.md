@@ -1,10 +1,7 @@
 ---
-id: index
 title: Multi-Agent
-sidebar_position: 1
+description: Coordinate beads across multiple agents and repositories with routing, cross-repo dependencies, and work handoff
 ---
-
-# Multi-Agent Coordination
 
 Beads supports coordination between multiple AI agents and repositories.
 
@@ -17,23 +14,21 @@ Multi-agent features enable:
 
 ## Key Concepts
 
-### Routes
+### Routing
 
-Routes define which repository handles which issues:
-
-```jsonl
-{"pattern": "frontend/*", "target": "frontend-repo"}
-{"pattern": "backend/*", "target": "backend-repo"}
-{"pattern": "*", "target": "main-repo"}
-```
+Routing decides which repository a new bead lands in, based on your role
+(contributor vs maintainer) and the `routing.*` config keys — an explicit
+`--repo` flag always wins. See [Multi-Repo Routing](/multi-agent/routing)
+for the decision flow and configuration reference.
 
 ### Work Assignment
 
-Pin work to specific agents:
+Assign or atomically claim work:
 
 ```bash
-bd pin bd-42 --for agent-1 --start
-bd hook --agent agent-1  # Show pinned work
+bd assign bd-42 agent-1        # shorthand for bd update bd-42 --assignee agent-1
+bd update bd-42 --claim        # atomically set assignee + in_progress
+bd ready --claim --json        # claim the first ready match
 ```
 
 ### Cross-repo Dependencies
@@ -41,7 +36,7 @@ bd hook --agent agent-1  # Show pinned work
 Track dependencies across repositories:
 
 ```bash
-bd dep add bd-42 external:other-repo/bd-100
+bd dep add bd-42 external:other-repo:api-ready
 ```
 
 ## Architecture
@@ -66,7 +61,15 @@ bd dep add bd-42 external:other-repo/bd-100
 2. **Multi-repo**: Configure routes and cross-repo deps
 3. **Multi-agent**: Add work assignment and handoff
 
-## Navigation
+## Pages in this section
 
-- [Routing](/multi-agent/routing) - Auto-routing configuration
-- [Coordination](/multi-agent/coordination) - Agent coordination patterns
+- [Routing](/multi-agent/routing) — automatic issue routing across
+  repositories and `BEADS_DIR` resolution.
+- [Coordination](/multi-agent/coordination) — work assignment and handoff
+  patterns between agents.
+- [Federation](/multi-agent/federation) — peer-to-peer sharing of beads
+  across repos and organizations.
+- [Bucket Federation Quickstart](/multi-agent/bucket-federation) — federate
+  two machines through a GCS or S3 bucket, with no server to run.
+- [Multi-Repo Migration](/multi-agent/multi-repo-migration) — moving an
+  existing single-repo setup to multi-repo routing.

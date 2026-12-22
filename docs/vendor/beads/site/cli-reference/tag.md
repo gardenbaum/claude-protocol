@@ -1,14 +1,11 @@
 ---
-id: tag
-title: bd tag
-slug: /cli-reference/tag
-sidebar_position: 999
+title: "bd tag"
+description: "Add a label to an issue"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc tag`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd tag
+Generated from `bd help --doc tag`.
 
 Add a label to an issue.
 

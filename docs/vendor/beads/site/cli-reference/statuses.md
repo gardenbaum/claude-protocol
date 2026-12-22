@@ -1,14 +1,11 @@
 ---
-id: statuses
-title: bd statuses
-slug: /cli-reference/statuses
-sidebar_position: 999
+title: "bd statuses"
+description: "List valid issue statuses"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc statuses`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd statuses
+Generated from `bd help --doc statuses`.
 
 List all valid issue statuses and their categories.
 

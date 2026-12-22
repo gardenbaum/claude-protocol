@@ -1,10 +1,7 @@
 ---
-id: antivirus
 title: Antivirus False Positives
-slug: /reference/antivirus
+description: Why antivirus tools flag the bd binary as a false positive, and how to verify checksums, add exclusions, and report it.
 ---
-
-# Antivirus False Positives
 
 ## Overview
 

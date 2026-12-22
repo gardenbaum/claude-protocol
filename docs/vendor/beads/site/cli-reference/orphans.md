@@ -1,14 +1,11 @@
 ---
-id: orphans
-title: bd orphans
-slug: /cli-reference/orphans
-sidebar_position: 999
+title: "bd orphans"
+description: "Identify orphaned issues (referenced in commits but still open)"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc orphans`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd orphans
+Generated from `bd help --doc orphans`.
 
 Identify orphaned issues - issues that are referenced in commit messages but remain open or in_progress in the database.
 

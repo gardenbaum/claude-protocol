@@ -1,20 +1,23 @@
 #!/usr/bin/env bash
 # docs-sync-beads — refresh docs/vendor/beads/ from upstream
 #
-# Clones the Beads repo at the pinned v1.1.0 tag, copies the curated subset
-# (website/docs -> site/, guides/, CHANGELOG.md) into docs/vendor/beads/,
-# and records the upstream commit in UPSTREAM_COMMIT.txt.
+# Clones the Beads repo at the pinned v1.4.2 tag, copies the curated subset
+# (docs -> site/, CHANGELOG.md) into docs/vendor/beads/, and records the
+# upstream commit in UPSTREAM_COMMIT.txt.
 #
 # Usage:
-#   mise run docs-sync-beads         # refresh from v1.1.0
+#   mise run docs-sync-beads         # refresh from v1.4.2
 #   BEADS_REF=main mise run docs-sync-beads   # refresh from main (for testing)
+#
+# Needs the docs/ layout Beads uses today; tags up to v1.1.0 keep the site in
+# website/docs and are refused.
 #
 # Idempotent: overwrites the vendored tree, never leaves stale files.
 # Exit non-zero on any failure (no half-refreshed state).
 
 set -euo pipefail
 
-REF="${BEADS_REF:-v1.1.0}"
+REF="${BEADS_REF:-v1.4.2}"
 REPO="https://github.com/gastownhall/beads.git"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -29,29 +32,36 @@ cd "$TMP/beads"
 UPSTREAM_SHA="$(git rev-parse HEAD)"
 echo "==> Upstream commit: $UPSTREAM_SHA"
 
+# Check the layout before touching the vendored copy, so an upstream move
+# aborts here instead of leaving a half-refreshed tree.
+for f in CHANGELOG.md docs/index.md docs/cli-reference docs/integrations/claude-code.md \
+         docs/reference/worktrees.md docs/multi-agent/multi-repo-migration.md; do
+    [ -e "$f" ] || { echo "ERROR: $f not found in $REF — upstream docs layout changed" >&2; exit 1; }
+done
+
+STAGE="$TMP/stage"
+mkdir -p "$STAGE"
+cp CHANGELOG.md "$STAGE/CHANGELOG.md"
+cp -r docs "$STAGE/site"
+
+# Scoped prune: keep only the integrations we use
+echo "==> Pruning non-Claude integrations from site/"
+find "$STAGE/site/integrations" -type f \
+    ! -name 'index.md' ! -name 'claude-code.md' ! -name 'claude-code-plugin.md' \
+    ! -name 'mcp-server.md' -delete
+
+# Drop site tooling and images, the single-page CLI reference (duplicate of
+# cli-reference/) and the pointer stub for old links
+rm -rf "$STAGE/site/images" "$STAGE/site/diagrams"
+rm -f "$STAGE/site/docs.json" "$STAGE/site/cli-docs.pin" \
+      "$STAGE/site/CLI_REFERENCE.md" "$STAGE/site/RECOVERY.md"
+
+echo "$UPSTREAM_SHA" > "$STAGE/UPSTREAM_COMMIT.txt"
+
 echo "==> Refreshing $VENDOR_DIR"
 rm -rf "$VENDOR_DIR"
-mkdir -p "$VENDOR_DIR"
-
-# Curated subset: CHANGELOG, the two guides with no site equivalent
-# (WORKTREES.md, MULTI_REPO_MIGRATION.md live in docs/ upstream), and the
-# user-facing website docs (website/docs -> site/ here)
-cp -r CHANGELOG.md "$VENDOR_DIR/CHANGELOG.md"
-mkdir -p "$VENDOR_DIR/guides"
-for f in WORKTREES.md MULTI_REPO_MIGRATION.md; do
-    [ -f "docs/$f" ] && cp "docs/$f" "$VENDOR_DIR/guides/$f"
-done
-cp -r website/docs "$VENDOR_DIR/site"
-
-# Scoped prune: drop non-Claude integrations
-echo "==> Pruning non-Claude integrations from site/"
-for agent in aider cursor codex gemini factory junie mux windsurf cody kilocode copilot; do
-    rm -rf "$VENDOR_DIR/site/integrations/$agent" 2>/dev/null || true
-done
-
-# Drop Beads' own dev-facing root files (they describe how to contribute to
-# Beads, not how to use it)
-echo "$UPSTREAM_SHA" > "$VENDOR_DIR/UPSTREAM_COMMIT.txt"
+mkdir -p "$(dirname "$VENDOR_DIR")"
+cp -r "$STAGE" "$VENDOR_DIR"
 
 echo "==> Done. Vendored $(find "$VENDOR_DIR" -type f | wc -l) files."
 echo "    Pin: $REF @ $UPSTREAM_SHA"

@@ -1,14 +1,11 @@
 ---
-id: vc
-title: bd vc
-slug: /cli-reference/vc
-sidebar_position: 999
+title: "bd vc"
+description: "Version control operations"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc vc`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd vc
+Generated from `bd help --doc vc`.
 
 Version control operations for the beads database.
 
@@ -19,10 +16,10 @@ Note: 'bd history', 'bd diff', and 'bd branch' also work for quick access.
 This subcommand provides additional operations like merge and commit.
 
 ```
-bd vc [flags]
+bd vc [command]
 ```
 
-### bd vc commit
+## bd vc commit
 
 Create a new Dolt commit with all current changes.
 
@@ -42,7 +39,7 @@ bd vc commit [flags]
       --stdin            Read commit message from stdin
 ```
 
-### bd vc merge
+## bd vc merge
 
 Merge the specified branch into the current branch.
 
@@ -64,7 +61,7 @@ bd vc merge <branch> [flags]
       --strategy string   Conflict resolution strategy: 'ours' or 'theirs'
 ```
 
-### bd vc status
+## bd vc status
 
 Show the current branch, commit hash, and any uncommitted changes.
 

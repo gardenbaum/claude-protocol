@@ -1,14 +1,11 @@
 ---
-id: onboard
-title: bd onboard
-slug: /cli-reference/onboard
-sidebar_position: 999
+title: "bd onboard"
+description: "Display minimal snippet for agent instructions file"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc onboard`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd onboard
+Generated from `bd help --doc onboard`.
 
 Display a minimal snippet to add to your agent instructions file for bd integration.
 

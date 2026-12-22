@@ -1,14 +1,11 @@
 ---
-id: github
-title: bd github
-slug: /cli-reference/github
-sidebar_position: 999
+title: "bd github"
+description: "GitHub integration commands"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc github`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd github
+Generated from `bd help --doc github`.
 
 Commands for syncing issues between beads and GitHub.
 
@@ -20,10 +17,10 @@ Configuration can be set via 'bd config' or environment variables:
   github.url / GITHUB_API_URL           - Custom API URL (GitHub Enterprise)
 
 ```
-bd github [flags]
+bd github [command]
 ```
 
-### bd github pull
+## bd github pull
 
 Pull one or more items from GitHub.
 
@@ -40,7 +37,7 @@ bd github pull [refs...] [flags]
       --dry-run   Preview pull without making changes
 ```
 
-### bd github push
+## bd github push
 
 Push one or more beads issues to GitHub.
 
@@ -57,7 +54,7 @@ bd github push [bead-ids...] [flags]
       --dry-run   Preview push without making changes
 ```
 
-### bd github repos
+## bd github repos
 
 List GitHub repositories that the configured token has access to.
 
@@ -65,7 +62,7 @@ List GitHub repositories that the configured token has access to.
 bd github repos [flags]
 ```
 
-### bd github status
+## bd github status
 
 Display current GitHub configuration and sync status.
 
@@ -73,7 +70,7 @@ Display current GitHub configuration and sync status.
 bd github status [flags]
 ```
 
-### bd github sync
+## bd github sync
 
 Synchronize issues between beads and GitHub.
 

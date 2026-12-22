@@ -1,14 +1,11 @@
 ---
-id: where
-title: bd where
-slug: /cli-reference/where
-sidebar_position: 999
+title: "bd where"
+description: "Show active beads location"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc where`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd where
+Generated from `bd help --doc where`.
 
 Show the active beads database location, including redirect information.
 

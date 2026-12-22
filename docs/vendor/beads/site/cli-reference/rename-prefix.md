@@ -1,14 +1,11 @@
 ---
-id: rename-prefix
-title: bd rename-prefix
-slug: /cli-reference/rename-prefix
-sidebar_position: 999
+title: "bd rename-prefix"
+description: "Rename the issue prefix for all issues in the database"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc rename-prefix`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd rename-prefix
+Generated from `bd help --doc rename-prefix`.
 
 Rename the issue prefix for all issues in the database.
 This will update all issue IDs and all text references across all fields.
@@ -20,7 +17,6 @@ USE CASES:
 - Migrating to team naming standards
 
 Prefix validation rules:
-- Max length: 8 characters
 - Allowed characters: lowercase letters, numbers, hyphens
 - Must start with a letter
 - Must end with a hyphen (e.g., 'kw-', 'work-')

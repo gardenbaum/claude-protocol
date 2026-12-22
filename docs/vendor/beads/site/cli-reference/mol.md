@@ -1,14 +1,11 @@
 ---
-id: mol
-title: bd mol
-slug: /cli-reference/mol
-sidebar_position: 300
+title: "bd mol"
+description: "Molecule commands (work templates)"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc mol`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd mol
+Generated from `bd help --doc mol`.
 
 Manage molecules - work templates for agent workflows.
 
@@ -34,12 +31,12 @@ Commands:
 Use "bd formula list" to list available formulas.
 
 ```
-bd mol [flags]
+bd mol [command]
 ```
 
 **Aliases:** protomolecule
 
-### bd mol bond
+## bd mol bond
 
 Bond two protos or molecules to create a compound.
 
@@ -60,6 +57,15 @@ Bond types:
   sequential (default) - B runs after A completes
   parallel            - B runs alongside A
   conditional         - B runs only if A fails
+
+  With --ref, the spawned proto arm is nested inside the molecule operand
+  rather than ordered against it - whichever side of the bond that is - so a
+  sequential --ref arm carries no ordering: it is ready as soon as it is
+  spawned. Ordering a nested arm against its own container is unsatisfiable
+  in both directions (the arm waits for the molecule to close; the molecule
+  cannot close while it holds an open arm). --ref is refused with --type
+  conditional, which has no safe degradation - omit --ref to bond a
+  conditional arm as a sibling.
 
 Phase control:
   By default, spawned protos follow the target's phase:
@@ -110,7 +116,7 @@ bd mol bond <A> <B> [flags]
       --var stringArray   Variable substitution for spawned protos (key=value)
 ```
 
-### bd mol burn
+## bd mol burn
 
 Burn a molecule, deleting it without creating a digest.
 
@@ -144,7 +150,7 @@ bd mol burn <molecule-id> [molecule-id...] [flags]
       --force     Skip confirmation prompt
 ```
 
-### bd mol current
+## bd mol current
 
 Show where you are in a molecule workflow.
 
@@ -175,7 +181,7 @@ bd mol current [molecule-id] [flags]
       --range string   Display specific step range (e.g., '1-50', '100-150')
 ```
 
-### bd mol distill
+## bd mol distill
 
 Distill a molecule by extracting a reusable formula from an existing epic.
 
@@ -216,7 +222,7 @@ bd mol distill <epic-id> [formula-name] [flags]
       --var stringArray   Replace value with {{variable}} placeholder (variable=value)
 ```
 
-### bd mol last-activity
+## bd mol last-activity
 
 Show the most recent activity timestamp for a molecule.
 
@@ -236,12 +242,13 @@ Examples:
 bd mol last-activity <molecule-id> [flags]
 ```
 
-### bd mol pour
+## bd mol pour
 
 Pour a proto into a persistent mol - like pouring molten metal into a mold.
 
 This is the chemistry-inspired command for creating PERSISTENT work from templates.
-The resulting mol lives in .beads/ (permanent storage) and is synced with git.
+The resulting mol is stored as persistent beads in the issue database and
+syncs like any other bead (bd dolt push / pull).
 
 Phase transition: Proto (solid) -&gt; pour -&gt; Mol (liquid)
 
@@ -275,10 +282,10 @@ bd mol pour <proto-id> [flags]
       --attach strings       Proto to attach after spawning (repeatable)
       --attach-type string   Bond type for attachments: sequential, parallel, or conditional (default "sequential")
       --dry-run              Preview what would be created
-      --var stringArray      Variable substitution (key=value)
+      --var stringArray      Variable substitution (key=value); a name the proto cannot consume is an error
 ```
 
-### bd mol progress
+## bd mol progress
 
 Show efficient progress summary for a molecule.
 
@@ -300,7 +307,7 @@ Example:
 bd mol progress [molecule-id] [flags]
 ```
 
-### bd mol ready
+## bd mol ready
 
 Find molecules where a gate has closed and the workflow is ready to resume.
 
@@ -313,6 +320,10 @@ This command discovers molecules waiting at a gate step where:
 This enables discovery-based resume without explicit waiter tracking.
 The patrol system uses this to find and dispatch gate-ready molecules.
 
+For a formula step declared type = "gate" with a [steps.gate] block, the
+gate bead is an exit-gate that the step's own task blocks, so the ready
+step is the one that follows the gate, not that task.
+
 Examples:
   bd mol ready --gated           # Find all gate-ready molecules
   bd mol ready --gated --json    # JSON output for automation
@@ -321,7 +332,13 @@ Examples:
 bd mol ready --gated [flags]
 ```
 
-### bd mol seed
+**Flags:**
+
+```
+      --gated   Find molecules ready for gate-resume dispatch (always on for this subcommand)
+```
+
+## bd mol seed
 
 Verify that a formula is accessible and can be cooked.
 
@@ -349,9 +366,13 @@ bd mol seed <formula-name> [flags]
       --var stringArray   Variable substitution for condition filtering (key=value)
 ```
 
-### bd mol show
+## bd mol show
 
 Show molecule structure and details.
+
+A molecule's steps are the issues linked to its root by parent-child
+dependencies (bd create --parent, bd mol pour); an id that merely looks
+hierarchical, like bd-xyz.4, does not make an issue a step.
 
 The --parallel flag highlights parallelizable steps:
   - Steps with no blocking dependencies can run in parallel
@@ -371,7 +392,7 @@ bd mol show <molecule-id> [flags]
   -p, --parallel   Show parallel step analysis
 ```
 
-### bd mol squash
+## bd mol squash
 
 Squash a molecule's ephemeral children into a single digest issue.
 
@@ -414,17 +435,19 @@ bd mol squash <molecule-id> [flags]
       --summary string   Agent-provided summary (bypasses auto-generation)
 ```
 
-### bd mol stale
+## bd mol stale
 
-Detect molecules (epics with children) that are complete but still open.
+Detect molecules (epics with children) whose children are all closed
+with completing reasons, but the root is still open.
 
 A molecule is considered stale if:
-  1. All children are closed (Completed == Total)
+  1. Every child is closed with a completing reason (not duplicate/wontfix/superseded)
   2. Root issue is still open
   3. Not assigned to anyone (optional, use --unassigned)
   4. Is blocking other work (optional, use --blocking)
 
-By default, shows all complete-but-unclosed molecules.
+Review whether epic scope is actually finished before closing — child
+closure alone does not prove the epic's stated work is done (GH#5026).
 
 Examples:
   bd mol stale              # List all stale molecules
@@ -445,7 +468,7 @@ bd mol stale [flags]
       --unassigned   Only show unassigned molecules
 ```
 
-### bd mol wisp
+## bd mol wisp
 
 Create or manage wisps - EPHEMERAL molecules for operational workflows.
 
@@ -488,6 +511,7 @@ Subcommands:
 
 ```
 bd mol wisp [proto-id] [flags]
+bd mol wisp [command]
 ```
 
 **Flags:**
@@ -495,10 +519,10 @@ bd mol wisp [proto-id] [flags]
 ```
       --dry-run           Preview what would be created
       --root-only         Create only the root issue (no child step issues)
-      --var stringArray   Variable substitution (key=value)
+      --var stringArray   Variable substitution (key=value); a name the proto cannot consume is an error
 ```
 
-#### bd mol wisp create
+### bd mol wisp create
 
 Create a wisp from a proto - sublimation from solid to vapor.
 
@@ -532,15 +556,28 @@ bd mol wisp create <proto-id> [flags]
 ```
       --dry-run           Preview what would be created
       --root-only         Create only the root issue (no child step issues)
-      --var stringArray   Variable substitution (key=value)
+      --var stringArray   Variable substitution (key=value); a name the proto cannot consume is an error
 ```
 
-#### bd mol wisp gc
+### bd mol wisp gc
 
 Garbage collect old or abandoned wisps from the database.
 
 A wisp is considered abandoned if:
   - It hasn't been updated in --age duration and is not closed
+  - AND it is not live work: blocked steps (waiting on a dependency), pinned
+    beads, and any step whose status category is wip (in_progress, blocked,
+    hooked) or frozen (deferred, pinned) are never reclaimed by age, no matter
+    how long they have been waiting (GH#4394). Custom statuses count by their
+    configured category, so only plain open (active) and closed (done) steps
+    are age-reclaimable. If the blocked set or the custom-status list cannot be
+    read, the GC aborts rather than risk reclaiming live steps.
+
+Wisps that depend on an abandoned wisp are deleted with it, closed ones
+included even without --all, but only if they too haven't been updated in
+--age duration and are not live work. A dependent that is too young is
+spared and loses its edge to the deleted wisp: an open one is collected once
+it ages out, a closed one only by --all, --closed or 'bd purge'.
 
 Abandoned wisps are deleted without creating a digest. Use 'bd mol squash'
 if you want to preserve a summary before garbage collection.
@@ -578,7 +615,7 @@ bd mol wisp gc [flags]
   -f, --force                  Actually delete (default: preview only)
 ```
 
-#### bd mol wisp list
+### bd mol wisp list
 
 List all wisps (ephemeral molecules) in the current context.
 

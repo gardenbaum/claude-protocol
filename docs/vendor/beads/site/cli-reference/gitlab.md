@@ -1,14 +1,11 @@
 ---
-id: gitlab
-title: bd gitlab
-slug: /cli-reference/gitlab
-sidebar_position: 999
+title: "bd gitlab"
+description: "GitLab integration commands"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc gitlab`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd gitlab
+Generated from `bd help --doc gitlab`.
 
 Commands for syncing issues between beads and GitLab.
 
@@ -20,10 +17,10 @@ Configuration can be set via 'bd config' or environment variables:
   gitlab.default_project_id / GITLAB_DEFAULT_PROJECT_ID - Project for creating issues in group mode
 
 ```
-bd gitlab [flags]
+bd gitlab [command]
 ```
 
-### bd gitlab projects
+## bd gitlab projects
 
 List GitLab projects that the configured token has access to.
 
@@ -31,7 +28,7 @@ List GitLab projects that the configured token has access to.
 bd gitlab projects [flags]
 ```
 
-### bd gitlab pull
+## bd gitlab pull
 
 Pull one or more items from GitLab.
 
@@ -48,7 +45,7 @@ bd gitlab pull [refs...] [flags]
       --dry-run   Preview pull without making changes
 ```
 
-### bd gitlab push
+## bd gitlab push
 
 Push one or more beads issues to GitLab.
 
@@ -65,7 +62,7 @@ bd gitlab push [bead-ids...] [flags]
       --dry-run   Preview push without making changes
 ```
 
-### bd gitlab status
+## bd gitlab status
 
 Display current GitLab configuration and sync status.
 
@@ -73,7 +70,7 @@ Display current GitLab configuration and sync status.
 bd gitlab status [flags]
 ```
 
-### bd gitlab sync
+## bd gitlab sync
 
 Synchronize issues between beads and GitLab.
 

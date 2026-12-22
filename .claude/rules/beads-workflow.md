@@ -6,7 +6,7 @@ Context gets compacted. Sessions restart. Beads persist.
 
 > **Reference (vendored, offline):** the current `bd` docs live in `docs/vendor/beads/`.
 > Start at the relevance triage `docs/beads-reading-guide.md`, then open the specific page
-> it points to. Refresh to latest upstream with `mise run docs-sync-beads`. For ad-hoc
+> it points to. Refresh to the pinned release with `mise run docs-sync-beads`. For ad-hoc
 > lookups, `bd <cmd> --help` is always authoritative.
 
 ### When to create a bead — ALWAYS if:
@@ -63,7 +63,7 @@ Don't try to fix it now (unless trivial). Create the bead so it's not forgotten.
    ```
    In bd 1.0.2+ the worktree auto-detects the shared database via the common git directory (`git-common-dir`) — no `.beads/redirect` file is needed (it is obsolete). All bd commands from inside the worktree operate on the single shared database from the main repo.
 
-   **Status labels `none` / `local (no redirect)` are normal.** `bd worktree list` shows `none` and `bd worktree info` shows `local (no redirect)` — these are cosmetic. The database is still shared (`bd list` from inside a fresh worktree sees the shared tasks). Do NOT treat `none`/`local` as a sign of breakage.
+   **Status labels `local` / `none` are normal.** `bd worktree list` shows `local` when `.beads/` is tracked in git and `none` when it is not; `bd worktree info` shows `local (no redirect)`. These are cosmetic. The database is still shared (`bd list` from inside a fresh worktree sees the shared tasks). Do NOT treat `none`/`local` as a sign of breakage.
 
    **Protection against a stray `.beads/issues.jsonl` in the worktree** is `export.git-add false` plus `/issues.jsonl` in `.gitignore` (set up by bootstrap) — NOT a check of the worktree's shared status.
 3. Mark in progress: `bd update {BEAD_ID} --status in_progress`

@@ -1,14 +1,11 @@
 ---
-id: set-state
-title: bd set-state
-slug: /cli-reference/set-state
-sidebar_position: 999
+title: "bd set-state"
+description: "Set operational state (creates event + updates label)"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc set-state`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd set-state
+Generated from `bd help --doc set-state`.
 
 Atomically set operational state on an issue.
 

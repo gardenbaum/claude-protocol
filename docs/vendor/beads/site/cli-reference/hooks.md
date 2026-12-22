@@ -1,14 +1,11 @@
 ---
-id: hooks
-title: bd hooks
-slug: /cli-reference/hooks
-sidebar_position: 999
+title: "bd hooks"
+description: "Manage git hooks for beads integration"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc hooks`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd hooks
+Generated from `bd help --doc hooks`.
 
 Install, uninstall, or list git hooks for beads integration.
 
@@ -20,10 +17,10 @@ The hooks provide:
 - prepare-commit-msg: Add agent identity trailers for forensics
 
 ```
-bd hooks [flags]
+bd hooks [command]
 ```
 
-### bd hooks install
+## bd hooks install
 
 Install git hooks for beads integration.
 
@@ -50,12 +47,12 @@ bd hooks install [flags]
 
 ```
       --beads    Install hooks to .beads/hooks/ (recommended for Dolt backend)
-      --chain    Chain with existing hooks (run them before bd hooks)
-      --force    Overwrite existing hooks without backup
+      --chain    No-op, kept for compatibility (existing hook content always runs alongside the bd section)
+      --force    No-op, kept for compatibility (section markers always preserve non-bd content)
       --shared   Install hooks to .beads-hooks/ (versioned) instead of .git/hooks/
 ```
 
-### bd hooks list
+## bd hooks list
 
 Show the status of bd git hooks (installed, outdated, missing).
 
@@ -63,7 +60,7 @@ Show the status of bd git hooks (installed, outdated, missing).
 bd hooks list [flags]
 ```
 
-### bd hooks run
+## bd hooks run
 
 Execute the logic for a git hook. This command is typically called by
 thin shim scripts installed in .git/hooks/.
@@ -75,14 +72,15 @@ Supported hooks:
   - post-checkout: Run chained hooks after branch checkout
   - prepare-commit-msg: Add agent identity trailers for forensics
 
-The thin shim pattern ensures hook logic is always in sync with the
-installed bd version - upgrading bd automatically updates hook behavior.
+The thin shim keeps delegated hook logic in sync with the installed bd
+version. Upgrading bd updates that delegated behavior. To adopt changes to the
+shim's generated shell policy, refresh it with 'bd hooks install'.
 
 ```
 bd hooks run <hook-name> [args...] [flags]
 ```
 
-### bd hooks uninstall
+## bd hooks uninstall
 
 Remove bd git hooks from .git/hooks/ directory.
 

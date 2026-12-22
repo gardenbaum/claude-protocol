@@ -1,14 +1,11 @@
 ---
-id: ship
-title: bd ship
-slug: /cli-reference/ship
-sidebar_position: 999
+title: "bd ship"
+description: "Publish a capability for cross-project dependencies"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc ship`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd ship
+Generated from `bd help --doc ship`.
 
 Ship a capability to satisfy cross-project dependencies.
 

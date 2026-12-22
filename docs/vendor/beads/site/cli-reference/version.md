@@ -1,14 +1,11 @@
 ---
-id: version
-title: bd version
-slug: /cli-reference/version
-sidebar_position: 999
+title: "bd version"
+description: "Print version information"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc version`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd version
+Generated from `bd help --doc version`.
 
 Print version information
 

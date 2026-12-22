@@ -1,216 +1,246 @@
 ---
-id: gates
 title: Gates
-sidebar_position: 4
+description: Async wait conditions that park a workflow step until the world catches up — a human decision, a timer, or a GitHub run or PR.
 ---
 
-# Gates
+Some workflow steps can't proceed on code alone: a release needs CI to go
+green, a deploy needs a human sign-off, a cleanup should wait 24 hours. A
+**gate** is an issue that represents that wait. It blocks a step the same way
+any blocker does — the step leaves the ready frontier until the gate closes —
+so agents never need to poll or spin.
 
-Gates are async coordination primitives for workflow orchestration.
+## How a gate works
 
-## What are Gates?
+A gate is a bead like any other: created open, it blocks its waiters through
+a normal dependency edge, and the step becomes ready the moment the gate
+closes. Gates close in one of two ways:
 
-Gates block step progression until a condition is met:
-- Human approval
-- Timer expiration
-- External event (GitHub PR, CI, etc.)
+- **Manually** — `bd gate resolve <gate-id>` (human gates always close this
+  way).
+- **Via `bd gate check`** — evaluates open timer, GitHub, and bead gates
+  against the real world and closes the ones whose condition is met.
 
-## Gate Types
-
-### Human Gate
-
-Wait for human approval:
-
-```toml
-[[steps]]
-id = "deploy-approval"
-title = "Approval for production deploy"
-type = "human"
-
-[steps.gate]
-type = "human"
-approvers = ["team-lead", "security"]
-require_all = false  # Any approver can approve
+```bash
+bd gate list                 # open gates
+bd gate list --all           # include closed
+bd gate show <gate-id>       # details and waiters
+bd gate check                # evaluate open gates, close satisfied ones
+bd gate check --dry-run      # report without closing
+bd gate resolve <gate-id>    # close a gate manually
 ```
 
-### Timer Gate
+## Gate types
 
-Wait for a duration:
+| Type | Waits for | Closed by |
+|------|-----------|-----------|
+| `human` | a person's decision | `bd gate resolve` only |
+| `timer` | a duration after gate creation | `bd gate check` once the timeout elapses |
+| `gh:run` | a GitHub Actions workflow to complete successfully | `bd gate check` (uses `gh run view`) |
+| `gh:pr` | a pull request to merge | `bd gate check` (uses `gh pr view`) |
+| `bead` | a bead to close, or to be deleted once a check has seen it — a plain ID names a bead in this rig, the cross-rig form is `<rig>:<bead-id>` | `bd gate check` for plain local IDs; cross-rig values cannot be checked — resolve those manually |
 
-```toml
-[[steps]]
-id = "cooldown"
-title = "Wait for cooldown period"
+A `bead` gate also closes when its awaited bead is deleted, as long as an
+earlier `bd gate check` saw that bead in this rig; the check records the
+sighting in the gate's `await_seen` metadata. An await ID that no check has
+seen, such as a typo or a bead deleted before the first check, keeps the gate
+pending with a diagnostic: correct the await ID or close the gate with
+`bd gate resolve`. Renaming the awaited bead with `bd rename` or
+`bd rename-prefix` moves the gate's await ID and sighting to the new ID, so a
+rename does not count as a deletion, even to a `bd gate check` or `bd close`
+that read the gate before the rename; a rename that fails partway leaves the
+gate pending without a sighting, never resolved.
 
-[steps.gate]
-type = "timer"
-duration = "24h"
+Timeouts use Go duration syntax: `30m`, `1h`, `24h` (there is no `d` unit —
+write `24h`, not `1d`).
+
+GitHub gates use the current Git repository by default. To evaluate a PR or
+workflow run in another repository, set the gate's string `metadata.repo` value
+to `OWNER/REPO` or `HOST/OWNER/REPO`. An ad-hoc `gh:run`/`gh:pr` gate created
+with `bd gate create` takes that value from `--repo`, or, without the flag,
+inherits a valid `metadata.repo` value from the issue it blocks;
+`human`/`timer`/`bead` gates do neither (`--repo` is refused on them), since
+`metadata.repo` is unrelated, ordinary metadata for those types. `bd gate check`
+rejects malformed repository values instead of falling back to the current
+repository, and when a PR number does not resolve, the escalation names the
+repository it was looked up in. A gate for a PR in another repository whose
+blocked issue carries no `metadata.repo` needs `--repo`: without it the number
+is looked up in the current repository and escalates as not found on every
+check.
+
+```bash
+bd gate create --type=gh:pr --blocks bd-abc --await-id=42 --repo=owner/other-repo
 ```
 
-Durations: `30m`, `2h`, `24h`, `7d`
+### Known limitations: multi-rig and proxied-server topologies
 
-### GitHub Gate
+Bead gates and prefix routing (`routes.jsonl`) do not work in every
+topology. Two limitations to expect, both tracked in
+[#5861](https://github.com/gastownhall/beads/issues/5861):
 
-Wait for GitHub events:
+- **Cross-rig bead gates never resolve on their own.** A `<rig>:<bead-id>`
+  await value reports `cannot be checked (multi-rig routing removed)` and
+  stays pending regardless of the awaited bead's status. Close it with
+  `bd gate resolve`.
+- **Prefix routing cannot open a proxied-server target rig.** A routed
+  lookup into a rig that is itself in proxied-server mode fails with
+  `proxy server store needs to be uow provider`, so an all-proxied
+  shared-server topology cannot resolve routed targets at all.
+
+## Gates in formulas
+
+A formula step declares a gate with a `[steps.gate]` block. When the formula
+is instantiated, bd creates a companion gate issue `<parent>.gate-<step>`
+next to the step. The schema has five fields: `type`, `id`, `await_id`,
+`timeout`, and `repo`.
+
+How the companion is wired depends on the step's own `type`:
+
+- **Entry-gate** (any step not declared `type = "gate"`): the gate blocks the
+  step. The step's work starts after the gate resolves.
+- **Exit-gate** (a step declared `type = "gate"`): the step becomes a `task`
+  that holds the preparation work and blocks the gate. A step that lists
+  this step in `depends_on` or `needs` waits for both the task and the gate.
+  A `waits_for` on this step waits for the children bonded under the task,
+  and for the gate.
+
+`bd gate check` and `bd gate resolve` close a gate without waiting for its
+blockers, so an exit-gate can close while its task is still open; a step
+that lists the exit-gate step in `depends_on` or `needs` still waits for the
+task. Under either form, a `timer` gate's timeout and `gh:*` gate checks
+count from when the molecule is poured, not from when the gate's blockers
+close: a timer exit-gate's wait runs alongside its task, not after it.
+
+This is the release gate from beads' own release formula — the step that
+waits for the GitHub release workflow:
 
 ```toml
 [[steps]]
 id = "wait-for-ci"
-title = "Wait for CI to pass"
+title = "Wait for release workflow"
 
 [steps.gate]
-type = "github"
-event = "check_suite"
-status = "success"
+type = "gh:run"
+id = "release.yml"       # which workflow to watch
+timeout = "30m"          # escalate if it takes longer
 ```
+
+For a `gh:run` or `gh:pr` gate that watches another repository, set `repo`
+the same way a `metadata.repo` value works for an ad-hoc gate — `OWNER/REPO`
+or `HOST/OWNER/REPO`. Malformed values are rejected when the gate is checked:
 
 ```toml
 [[steps]]
-id = "wait-for-merge"
-title = "Wait for PR merge"
+id = "wait-for-downstream"
+title = "Wait for downstream release"
 
 [steps.gate]
-type = "github"
-event = "pull_request"
-action = "closed"
-merged = true
+type = "gh:run"
+id = "release.yml"
+repo = "org/downstream-repo"   # check gh:run against this repo, not the current one
 ```
 
-## Gate States
+`repo` accepts a `{{var}}` placeholder (e.g. `repo = "{{gate_repo}}"`); for a
+formula persisted with `bd cook --persist`, the placeholder is substituted
+when the proto is later poured with `bd mol pour --var gate_repo=...`, the
+same as every other var-bearing step field (`title`, `description`, `design`,
+`acceptance_criteria`, `notes`, `assignee`, `labels`, `await_id`, and the
+string values inside `metadata`).
 
-| State | Description |
-|-------|-------------|
-| `pending` | Waiting for condition |
-| `open` | Condition met, can proceed |
-| `closed` | Step completed |
+`bd gate discover` (auto-discovery of a `gh:run` gate's run ID) requires a
+workflow name hint (`await_id`/`id`, not left blank) for a gate targeting
+another repository — without one, the local commit/branch heuristics that
+narrow a same-repo match don't apply across repos, so nothing but the
+workflow name can identify the right run. A cross-repo gate discovery also
+ignores the local checkout's branch unless `--branch` is passed explicitly;
+an auto-detected local branch has no relationship to the target repo's
+branches.
 
-## Using Gates in Workflows
-
-### Approval Flow
+A human sign-off gate, as an exit-gate whose task prepares the decision:
 
 ```toml
-formula = "production-deploy"
-
 [[steps]]
-id = "build"
-title = "Build production artifacts"
-
-[[steps]]
-id = "staging"
-title = "Deploy to staging"
-needs = ["build"]
-
-[[steps]]
-id = "qa-approval"
-title = "QA sign-off"
-needs = ["staging"]
-type = "human"
+id = "approve-deploy"
+title = "Prepare the deploy for human approval"
+type = "gate"
 
 [steps.gate]
 type = "human"
-approvers = ["qa-team"]
-
-[[steps]]
-id = "production"
-title = "Deploy to production"
-needs = ["qa-approval"]
-```
-
-### Scheduled Release
-
-```toml
-formula = "scheduled-release"
-
-[[steps]]
-id = "prepare"
-title = "Prepare release"
-
-[[steps]]
-id = "wait-window"
-title = "Wait for release window"
-needs = ["prepare"]
-
-[steps.gate]
-type = "timer"
-duration = "2h"
 
 [[steps]]
 id = "deploy"
-title = "Deploy release"
-needs = ["wait-window"]
+title = "Deploy"
+needs = ["approve-deploy"]   # waits for the prep task and for bd gate resolve
 ```
 
-### CI Integration
+And a cooling-off timer:
 
 ```toml
-formula = "ci-gated-deploy"
-
 [[steps]]
-id = "create-pr"
-title = "Create pull request"
-
-[[steps]]
-id = "wait-ci"
-title = "Wait for CI"
-needs = ["create-pr"]
+id = "wait-24h"
+title = "Let the release bake"
 
 [steps.gate]
-type = "github"
-event = "check_suite"
-status = "success"
-
-[[steps]]
-id = "merge"
-title = "Merge PR"
-needs = ["wait-ci"]
-type = "human"
+type = "timer"
+timeout = "24h"
 ```
 
-## Gate Operations
-
-### Check Gate Status
+Verify what the parser actually understood before pouring — unknown keys in
+TOML are dropped silently:
 
 ```bash
-bd show bd-xyz.3  # Shows gate state
-bd show bd-xyz.3 --json | jq '.gate'
+bd formula show <formula> --json   # inspect the parsed gate blocks
 ```
 
-### Manual Gate Override
+## Creating gates outside formulas
 
-For human gates:
+`bd gate create` attaches a gate to existing work:
 
 ```bash
-bd gate approve bd-xyz.3 --approver "team-lead"
+# Block bd-abc until a PR merges
+bd gate create --type=gh:pr --blocks bd-abc --await-id=42
+
+# Block bd-abc until a human resolves the gate
+bd gate create --type=human --blocks bd-abc --reason "Design sign-off"
+
+# Add another waiter to an existing gate
+bd gate add-waiter <gate-id> <issue-id>
 ```
 
-### Skip Gate (Emergency)
+## Fan-in: waiting on other steps
 
-```bash
-bd gate skip bd-xyz.3 --reason "Emergency deploy"
-```
-
-## waits-for Dependency
-
-The `waits-for` dependency type creates fan-in patterns:
+Waiting on *other steps* is not a gate — it's a dependency. Use `needs` to
+fan in on named steps, and `waits_for` when a step must wait for
+dynamically-created children:
 
 ```toml
 [[steps]]
-id = "test-a"
-title = "Test suite A"
+id = "merge-results"
+title = "Merge results"
+needs = ["test-a", "test-b"]     # fan-in on named steps
 
 [[steps]]
-id = "test-b"
-title = "Test suite B"
+id = "fan-out"
+title = "Spawn a worker per shard"
 
 [[steps]]
-id = "integration"
-title = "Integration tests"
-waits_for = ["test-a", "test-b"]  # Fan-in: waits for all
+id = "summarize"
+title = "Summarize all spawned work"
+needs = ["fan-out"]              # the spawner whose children to wait for
+waits_for = "all-children"       # or "any-children", or "children-of(fan-out)"
 ```
 
-## Best Practices
+`all-children` and `any-children` wait for the children of `needs[0]`, so a step
+using them must declare `needs`; `children-of(step-id)` names the spawner itself
+and does not. A bare gate with neither is rejected when the formula is cooked,
+because it would wait for no one.
 
-1. **Use human gates for critical decisions** - Don't auto-approve production
-2. **Add timeout to timer gates** - Prevent indefinite blocking
-3. **Document gate requirements** - Make approvers clear
-4. **Use CI gates for quality** - Block on test failures
+## Working with gated molecules
+
+```bash
+bd ready --gated        # molecules where a gate just closed (ready to resume)
+bd blocked              # what's waiting, and on which gates
+```
+
+Automation patterns: run `bd gate check` on a schedule (cron, CI, or an
+orchestrator loop) so timer and GitHub gates close without a human in the
+loop; keep `human` gates for the decisions that should never auto-close.

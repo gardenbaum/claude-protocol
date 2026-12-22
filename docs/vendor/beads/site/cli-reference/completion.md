@@ -1,24 +1,21 @@
 ---
-id: completion
-title: bd completion
-slug: /cli-reference/completion
-sidebar_position: 999
+title: "bd completion"
+description: "Generate the autocompletion script for the specified shell"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc completion`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd completion
+Generated from `bd help --doc completion`.
 
 Generate the autocompletion script for bd for the specified shell.
 See each sub-command's help for details on how to use the generated script.
 
 
 ```
-bd completion [flags]
+bd completion [command]
 ```
 
-### bd completion bash
+## bd completion bash
 
 Generate the autocompletion script for the bash shell.
 
@@ -52,7 +49,7 @@ bd completion bash
       --no-descriptions   disable completion descriptions
 ```
 
-### bd completion fish
+## bd completion fish
 
 Generate the autocompletion script for the fish shell.
 
@@ -77,7 +74,7 @@ bd completion fish [flags]
       --no-descriptions   disable completion descriptions
 ```
 
-### bd completion powershell
+## bd completion powershell
 
 Generate the autocompletion script for powershell.
 
@@ -99,7 +96,7 @@ bd completion powershell [flags]
       --no-descriptions   disable completion descriptions
 ```
 
-### bd completion zsh
+## bd completion zsh
 
 Generate the autocompletion script for the zsh shell.
 

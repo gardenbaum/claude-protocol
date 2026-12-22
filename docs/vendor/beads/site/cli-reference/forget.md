@@ -1,14 +1,11 @@
 ---
-id: forget
-title: bd forget
-slug: /cli-reference/forget
-sidebar_position: 999
+title: "bd forget"
+description: "Remove a persistent memory"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc forget`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd forget
+Generated from `bd help --doc forget`.
 
 Remove a memory by its key.
 

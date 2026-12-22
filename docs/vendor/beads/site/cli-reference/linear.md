@@ -1,14 +1,11 @@
 ---
-id: linear
-title: bd linear
-slug: /cli-reference/linear
-sidebar_position: 999
+title: "bd linear"
+description: "Linear integration commands"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc linear`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd linear
+Generated from `bd help --doc linear`.
 
 Synchronize issues between beads and Linear.
 
@@ -73,10 +70,10 @@ Examples:
   bd linear status              # Show sync status
 
 ```
-bd linear [flags]
+bd linear [command]
 ```
 
-### bd linear pull
+## bd linear pull
 
 Pull one or more items from Linear.
 
@@ -94,7 +91,7 @@ bd linear pull [refs...] [flags]
       --relations   Import Linear relations as bd dependencies when pulling
 ```
 
-### bd linear push
+## bd linear push
 
 Push one or more beads issues to Linear.
 
@@ -111,7 +108,7 @@ bd linear push [bead-ids...] [flags]
       --dry-run   Preview push without making changes
 ```
 
-### bd linear status
+## bd linear status
 
 Show the current Linear sync status, including:
   - Last sync timestamp
@@ -123,7 +120,7 @@ Show the current Linear sync status, including:
 bd linear status [flags]
 ```
 
-### bd linear sync
+## bd linear sync
 
 Synchronize issues between beads and Linear.
 
@@ -153,6 +150,18 @@ Type Filtering (--push only):
   --include-ephemeral       Include ephemeral issues (wisps, etc.); default is to exclude
   --parent TICKET           Only push this ticket and its descendants
   --relations               Import Linear relations as bd dependencies on pull
+
+Persistent push-direction ID filters (workflow artifacts, sandbox beads, etc.):
+  bd config set linear.exclude_id_prefix "hw-mol-"
+  bd config set linear.exclude_id_patterns "-wisp-,sandbox-,scratch-"
+
+  exclude_id_prefix is a single case-sensitive prefix on the bead ID.
+  exclude_id_patterns is a comma-separated list of case-sensitive substrings
+  (matched anywhere in the ID). Both are combined as a union: a bead
+  matching either rule is skipped from push (no create, no update). Beads
+  with an existing external_ref that NOW match are silently skipped on
+  future syncs; the Linear-side issue persists — archive/delete it manually
+  if desired.
 
 Conflict Resolution:
   By default, newer timestamp wins. Override with:
@@ -199,7 +208,7 @@ bd linear sync [flags]
       --update-refs            Update external_ref after creating Linear issues (default true)
 ```
 
-### bd linear teams
+## bd linear teams
 
 List all teams accessible with your Linear API key.
 

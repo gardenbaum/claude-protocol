@@ -1,14 +1,11 @@
 ---
-id: backup
-title: bd backup
-slug: /cli-reference/backup
-sidebar_position: 999
+title: "bd backup"
+description: "Back up your beads database"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc backup`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd backup
+Generated from `bd help --doc backup`.
 
 Back up your beads database for off-machine recovery.
 
@@ -28,11 +25,26 @@ DoltHub is recommended for cloud backup:
   bd backup init https://doltremoteapi.dolthub.com/&lt;user&gt;/&lt;repo&gt;
   Set DOLT_REMOTE_USER and DOLT_REMOTE_PASSWORD for authentication.
 
+Auto-backup default:
+  When backup.enabled is unset, auto-backup turns ON in embedded mode if a
+  git remote exists, and stays OFF in sql-server / shared-server mode. In
+  server mode many bd clients share one Dolt server, and each would register
+  a server-side backup remote under the same name pointing at its own local
+  dir and full-sync the whole database — a self-amplifying storm. To back up
+  a shared server, run 'bd backup' explicitly (or set backup.enabled=true and
+  coordinate destinations). 'bd config get backup.enabled' shows the effective
+  value and its source.
+
+  A proxied-server workspace is server mode too: auto-backup is OFF by
+  default and backup.enabled=true opts in. Both the opt-in and the five
+  backup verbs above are honored only on a managed-local proxied server —
+  one bd started itself; on a Dolt server bd does not own they are refused.
+
 ```
-bd backup [flags]
+bd backup [command]
 ```
 
-### bd backup init
+## bd backup init
 
 Configure a filesystem path or URL as a backup destination.
 
@@ -55,7 +67,7 @@ bd backup init <path> [flags]
 
 **Aliases:** add
 
-### bd backup remove
+## bd backup remove
 
 Remove the configured backup destination.
 
@@ -68,7 +80,7 @@ bd backup remove [flags]
 
 **Aliases:** rm
 
-### bd backup restore
+## bd backup restore
 
 Restore the beads database from a Dolt-native backup.
 
@@ -94,7 +106,7 @@ bd backup restore [path] [flags]
       --force   Overwrite existing database with backup contents
 ```
 
-### bd backup status
+## bd backup status
 
 Show last backup status
 
@@ -102,7 +114,7 @@ Show last backup status
 bd backup status [flags]
 ```
 
-### bd backup sync
+## bd backup sync
 
 Sync the current beads database to the configured Dolt backup destination.
 

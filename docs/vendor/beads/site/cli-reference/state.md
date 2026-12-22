@@ -1,14 +1,11 @@
 ---
-id: state
-title: bd state
-slug: /cli-reference/state
-sidebar_position: 120
+title: "bd state"
+description: "Query the current value of a state dimension"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc state`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd state
+Generated from `bd help --doc state`.
 
 Query the current value of a state dimension from an issue's labels.
 
@@ -26,9 +23,10 @@ Examples:
 
 ```
 bd state <issue-id> <dimension> [flags]
+bd state [command]
 ```
 
-### bd state list
+## bd state list
 
 List all state labels (dimension:value format) on an issue.
 

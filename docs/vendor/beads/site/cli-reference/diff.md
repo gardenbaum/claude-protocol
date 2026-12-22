@@ -1,14 +1,11 @@
 ---
-id: diff
-title: bd diff
-slug: /cli-reference/diff
-sidebar_position: 999
+title: "bd diff"
+description: "Show changes between two commits or branches"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc diff`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd diff
+Generated from `bd help --doc diff`.
 
 Show the differences in issues between two commits or branches.
 

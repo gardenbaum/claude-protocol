@@ -1,14 +1,11 @@
 ---
-id: children
-title: bd children
-slug: /cli-reference/children
-sidebar_position: 999
+title: "bd children"
+description: "List child beads of a parent"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc children`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd children
+Generated from `bd help --doc children`.
 
 List all beads that are children of the specified parent bead.
 

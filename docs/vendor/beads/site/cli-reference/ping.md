@@ -1,21 +1,19 @@
 ---
-id: ping
-title: bd ping
-slug: /cli-reference/ping
-sidebar_position: 999
+title: "bd ping"
+description: "Check database connectivity"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc ping`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd ping
+Generated from `bd help --doc ping`.
 
 Lightweight health check that confirms bd can reach its database.
 
 Steps:
   1. Resolve the .beads workspace
   2. Open the store (embedded or server)
-  3. Run a trivial query (issue count)
+  3. Run a trivial query (one issue row; a remote backend reads its
+     authenticated server context instead)
   4. Report timing
 
 Exit 0 on success, exit 1 on failure.

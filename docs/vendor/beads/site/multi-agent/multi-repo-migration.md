@@ -1,4 +1,7 @@
-# Multi-Repo Migration Guide
+---
+title: Multi-Repo Migration Guide
+description: Adopt multi-repo routing for OSS contributor, team, multi-phase, and multi-persona workflows with separate planning repos
+---
 
 This guide helps you adopt beads' multi-repo workflow for OSS contributions, team collaboration, and multi-phase development.
 
@@ -10,11 +13,11 @@ This guide helps you adopt beads' multi-repo workflow for OSS contributions, tea
 - [Multi-Phase Development](#multi-phase-development) - Separate repos per phase
 - [Multiple Personas](#multiple-personas) - Architect vs. implementer separation
 
-**New to beads?** See [QUICKSTART.md](QUICKSTART.md) first.
+**New to beads?** See [Quick Start](/getting-started/quickstart) first.
 
 ## What is Multi-Repo Mode?
 
-By default, beads stores issues in its Dolt database within `.beads/dolt/` in your current repository. Multi-repo mode lets you:
+By default, beads stores issues in its Dolt database under `.beads/` in your current repository (`.beads/embeddeddolt/` in the default embedded mode). Multi-repo mode lets you:
 
 - **Route issues to different repositories** based on your role (maintainer vs. contributor)
 - **Aggregate issues from multiple repos** into a unified view
@@ -153,14 +156,11 @@ git push origin my-feature-branch
 If you want to share a planning issue with upstream:
 
 ```bash
-# Option 1: Manually copy issue to upstream repo
 bd show plan-42 --json > /tmp/issue.json
 # (Send to maintainers or create GitHub issue)
-
-# Option 2: Migrate issue (future feature, see bd-mlcz)
-bd migrate plan-42 --to . --dry-run
-bd migrate plan-42 --to .
 ```
+
+For moving issues between repositories, see [`bd migrate issues`](/cli-reference/migrate#bd-migrate-issues).
 
 ## Team Workflow
 
@@ -369,7 +369,7 @@ bd config get routing.maintainer
 bd config get routing.contributor
 
 # Check detected role
-bd info --json | jq '.role'
+bd config get beads.role
 
 # Override with explicit flag
 bd create "Issue" -p 1 --repo .
@@ -396,7 +396,7 @@ bd list --json
 
 **Problem:** Multiple repos with conflicting changes.
 
-**Solution:** Dolt handles merge conflicts natively with cell-level merge. See [TROUBLESHOOTING.md](TROUBLESHOOTING.md#merge-conflicts) for details.
+**Solution:** Dolt handles merge conflicts natively with cell-level merge. See [Troubleshooting](/reference/troubleshooting#merge-conflicts) for details.
 
 ### Discovered issues in wrong repository
 
@@ -472,10 +472,10 @@ bd create "Issue" -p 1
 
 ## Next Steps
 
-- **CLI Reference:** See [README.md](../README.md) for command details
-- **Configuration Guide:** See [CONFIG.md](CONFIG.md) for all config options
-- **Troubleshooting:** See [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
-- **Multi-Repo Internals:** See [ROUTING.md#multi-repo-hydration](ROUTING.md#multi-repo-hydration)
+- **CLI Reference:** See [README.md](https://github.com/gastownhall/beads/blob/main/README.md) for command details
+- **Configuration Guide:** See [Configuration](/reference/configuration) for all config options
+- **Troubleshooting:** See [Troubleshooting](/reference/troubleshooting)
+- **Multi-Repo Internals:** See [ROUTING.md#multi-repo-hydration](/multi-agent/routing#multi-repo-hydration)
 
 ## Related Issues
 

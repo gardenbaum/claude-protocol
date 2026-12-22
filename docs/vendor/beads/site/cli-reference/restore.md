@@ -1,14 +1,11 @@
 ---
-id: restore
-title: bd restore
-slug: /cli-reference/restore
-sidebar_position: 999
+title: "bd restore"
+description: "Restore the pre-compaction content of a compacted issue"
 ---
 
-<!-- AUTO-GENERATED: do not edit manually -->
-Generated from `bd help --doc restore`
+{/* AUTO-GENERATED: do not edit manually */}
 
-## bd restore
+Generated from `bd help --doc restore`.
 
 Restore the pre-compaction content of a compacted issue.
 
@@ -32,5 +29,4 @@ bd restore <issue-id> [flags]
 
 ```
       --apply   Write the restored content back into the issue (default: display only)
-      --json    Output restore results in JSON format
 ```

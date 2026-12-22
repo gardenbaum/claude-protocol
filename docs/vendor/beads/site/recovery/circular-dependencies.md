@@ -1,10 +1,7 @@
 ---
-sidebar_position: 4
 title: Circular Dependencies
 description: Detect and break dependency cycles
 ---
-
-# Circular Dependencies Recovery
 
 This runbook helps you detect and break circular dependency cycles in your issues.
 
